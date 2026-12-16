@@ -7,9 +7,17 @@
 <style>
   * { margin:0; padding:0; box-sizing:border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
   body { background:#f4f7fc; display:flex; justify-content:center; align-items:flex-start; min-height:100vh; padding:2rem 1.2rem; }
-  .card { background:#fff; max-width:860px; width:100%; border-radius:2rem; box-shadow:0 15px 35px rgba(0,20,30,0.08); padding:2rem 2rem 2.2rem; }
+  .card { background:#fff; max-width:880px; width:100%; border-radius:2rem; box-shadow:0 15px 35px rgba(0,20,30,0.08); padding:2rem 2rem 2.2rem; }
   h1 { font-size:1.8rem; font-weight:600; color:#0b2b3c; display:flex; align-items:center; gap:.5rem; margin-bottom:.3rem; }
   .subhead { font-size:.9rem; color:#3a5f6f; border-left:4px solid #2e9cc9; padding:.6rem 1rem; margin-bottom:1.6rem; background:#f0f7fc; border-radius:0 12px 12px 0; line-height:1.4; }
+
+  /* Profile selector */
+  .profile-box { background:#f2f9ff; border:2px solid #cde2ef; border-radius:16px; padding:1rem 1.2rem; margin-bottom:1.4rem; }
+  .profile-box label { display:block; font-weight:700; color:#0e4055; font-size:.85rem; margin-bottom:.4rem; text-transform:uppercase; letter-spacing:.05em; }
+  .profile-box select { width:100%; padding:.75rem 1rem; font-size:1rem; border:2px solid #b8d7e8; border-radius:12px; background:#fff; font-weight:600; color:#0b2b3c; outline:none; cursor:pointer; }
+  .profile-box select:focus { border-color:#2e9cc9; box-shadow:0 0 0 3px rgba(46,156,201,.15); }
+  .profile-desc { font-size:.8rem; color:#3b6f85; margin-top:.6rem; line-height:1.45; }
+
   .section-title { font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; color:#2e7a97; font-weight:700; margin:1.4rem 0 .7rem; display:flex; align-items:center; gap:.4rem; }
   .row-group { background:#fafdff; border:1px solid #e1eef5; border-radius:16px; padding:1rem 1rem .6rem; margin-bottom:1rem; }
   .row-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:.7rem; }
@@ -41,11 +49,15 @@
   .result-item .value { font-size:2rem; font-weight:700; color:#0b2b3c; line-height:1.1; }
   .result-item .value small { font-size:.8rem; font-weight:500; color:#2e7a97; }
   .result-item .sub { font-size:.75rem; color:#3b6f85; }
+  .extra-result { grid-column:1 / -1; border-top:1px solid #cde2ef; padding-top:.9rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem; }
+  .extra-result .label { font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:#2a6177; font-weight:700; }
+  .extra-result .val { font-weight:700; color:#0b2b3c; font-size:1.1rem; }
   .note { font-size:.75rem; color:#476e80; margin-top:1.2rem; text-align:center; border-top:1px solid #d3e5f0; padding-top:1.1rem; display:flex; justify-content:center; gap:.6rem; flex-wrap:wrap; }
   .note span { background:#eaf3f9; padding:.25rem .9rem; border-radius:40px; font-weight:500; }
   .flex-row { display:flex; justify-content:space-between; margin-top:.6rem; align-items:center; }
   .btn-reset { background:transparent; border:none; color:#2e7a97; font-weight:500; font-size:.9rem; padding:.5rem 1rem; border-radius:40px; cursor:pointer; }
   .btn-reset:hover { background:#d9eaf3; }
+  .empty-msg { background:#fff7f5; border:1px dashed #f5d6ce; border-radius:14px; padding:1.2rem; text-align:center; color:#8a5a4d; font-size:.9rem; margin-bottom:1rem; }
   @media (max-width:600px) {
     .input-row { grid-template-columns:1fr; }
     .results { grid-template-columns:1fr; }
@@ -56,17 +68,21 @@
 <body>
 <div class="card">
   <h1>🧱 Tactile calculator</h1>
-  <div class="subhead">Dubai code · counts individual <strong>studs</strong> &amp; <strong>strips</strong> · wastage applied per project</div>
+  <div class="subhead">Dubai code · choose layout profile · counts individual studs &amp; strips · wastage applied per project</div>
 
-  <!-- DIRECTIONAL -->
-  <div class="section-title">🧭 Directional strips (linear guidance)</div>
-  <div id="directionalList"></div>
-  <button class="btn-add" id="addDirectional">＋ Add directional path</button>
+  <!-- PROFILE SELECTOR -->
+  <div class="profile-box">
+    <label for="layoutProfile">Layout profile</label>
+    <select id="layoutProfile">
+      <option value="area">Profile 1 — Area-Based (Original Proposal)</option>
+      <option value="uae" selected>Profile 2 — UAE Brass-Band Grid (From Photos)</option>
+      <option value="custom">Profile 3 — Custom / Empty Layout</option>
+    </select>
+    <div class="profile-desc" id="profileDesc"></div>
+  </div>
 
-  <!-- HAZARD / STOP -->
-  <div class="section-title">⚠️ Hazard / Stop indicators (studs)</div>
-  <div id="hazardList"></div>
-  <button class="btn-add" id="addHazard">＋ Add hazard zone</button>
+  <!-- DYNAMIC INPUTS -->
+  <div id="dynamicInputs"></div>
 
   <!-- WASTAGE -->
   <div class="wastage-row">
@@ -85,167 +101,266 @@
     <div class="result-item">
       <span class="label">🧭 Directional strips</span>
       <div class="value" id="dirResult">0 <small>pcs</small></div>
-      <span class="sub" id="dirBase">base: 0 · total length 0 m</span>
+      <span class="sub" id="dirBase">base: 0</span>
     </div>
     <div class="result-item">
       <span class="label">⚠️ Hazard / stop studs</span>
       <div class="value" id="hazardResult">0 <small>pcs</small></div>
-      <span class="sub" id="hazardBase">base: 0 · total area 0 m²</span>
+      <span class="sub" id="hazardBase">base: 0</span>
+    </div>
+    <div class="extra-result" id="brassRow" style="display:none;">
+      <span class="label">🟨 Brass guide band (length)</span>
+      <span class="val" id="brassResult">0 m</span>
     </div>
   </div>
 
   <div class="note">
     <span>strip · 280 mm (L) × 35 mm (W)</span>
-    <span>stud · Ø 35 mm</span>
+    <span>stud · Ø 35 mm · pitch 75 mm (UAE profile)</span>
     <span>wastage rounded up</span>
   </div>
 
   <div class="flex-row">
-    <button class="btn-reset" id="resetBtn">⟲ Reset defaults</button>
+    <button class="btn-reset" id="resetBtn">⟲ Reset current profile</button>
   </div>
 </div>
 
 <script>
 (function(){
-  const directionalList = document.getElementById('directionalList');
-  const hazardList = document.getElementById('hazardList');
-  const addDirectionalBtn = document.getElementById('addDirectional');
-  const addHazardBtn = document.getElementById('addHazard');
+  const profileSelect = document.getElementById('layoutProfile');
+  const profileDesc = document.getElementById('profileDesc');
+  const dynamicInputs = document.getElementById('dynamicInputs');
   const wastageInput = document.getElementById('wastagePercent');
   const dirResultEl = document.getElementById('dirResult');
   const hazardResultEl = document.getElementById('hazardResult');
   const dirBaseEl = document.getElementById('dirBase');
   const hazardBaseEl = document.getElementById('hazardBase');
+  const brassRow = document.getElementById('brassRow');
+  const brassResultEl = document.getElementById('brassResult');
   const resetBtn = document.getElementById('resetBtn');
 
   // ---- Piece dimensions ----
-  const STRIP_LENGTH_M = 0.280;                                      // 280 mm long
-  const STUD_DIAMETER_M = 0.035;                                     // 35 mm diameter
-  const STUD_AREA_M2 = Math.PI * Math.pow(STUD_DIAMETER_M / 2, 2);   // ≈ 0.000962 m²
+  const STRIP_LENGTH_M = 0.280;                                    // 280 mm
+  const STUD_DIAMETER_M = 0.035;                                   // 35 mm
+  const STUD_AREA_M2 = Math.PI * Math.pow(STUD_DIAMETER_M / 2, 2); // 0.000962 m²
+  const STUD_PITCH_M = 0.075;                                      // 75 mm grid pitch (UAE profile)
+  const BRASS_WIDTH_M = 0.110;                                     // ~110 mm guide band
+  const DEFAULT_DIR_ROWS = 3;                                      // 3 strips wide per photos
+
+  let state = {};
 
   function safeFloat(v, def=0){ const n = parseFloat(v); return isNaN(n)||n<0 ? def : n; }
 
-  // ---- Directional row ----
-  function createDirectionalRow(value = 10) {
-    const wrap = document.createElement('div');
-    wrap.className = 'row-group';
-    wrap.dataset.type = 'directional';
-    wrap.innerHTML = `
-      <div class="row-header">
-        <span class="tag">directional path</span>
-        <button class="btn-remove" title="Remove">×</button>
-      </div>
-      <div class="input-row single">
-        <div class="input-group">
-          <label>Path length</label>
-          <div class="input-wrapper">
-            <input type="number" class="dir-length" value="${value}" step="0.1" min="0">
-            <span class="unit">m</span>
-          </div>
-        </div>
-        <div></div>
-      </div>
-    `;
-    wrap.querySelector('.btn-remove').addEventListener('click', () => {
-      wrap.remove();
-      if (directionalList.children.length === 0) directionalList.appendChild(createDirectionalRow(10));
-      calculate();
-    });
-    wrap.querySelector('input').addEventListener('input', calculate);
-    return wrap;
-  }
+  const DESCRIPTIONS = {
+    area: "Profile 1 — Area-Based: studs fill the entire hazard zone area; directional strips are 1 row wide. Fast estimate, often over-counts studs.",
+    uae: "Profile 2 — UAE Brass-Band Grid: directional runs are 3 strips wide; hazard pads are stud grids (75 mm pitch) framed around the brass guide band. Matches your site photos.",
+    custom: "Profile 3 — Custom / Empty: blank layout. Enter your own stud and strip quantities manually. Use this when you want full manual control or a future site profile."
+  };
 
-  // ---- Hazard row ----
-  function createHazardRow(len = 1.2, wid = 2.0) {
-    const wrap = document.createElement('div');
-    wrap.className = 'row-group';
-    wrap.dataset.type = 'hazard';
-    wrap.innerHTML = `
-      <div class="row-header">
-        <span class="tag">hazard / stop zone</span>
-        <button class="btn-remove" title="Remove">×</button>
-      </div>
-      <div class="input-row">
-        <div class="input-group">
-          <label>Zone length</label>
-          <div class="input-wrapper">
-            <input type="number" class="haz-len" value="${len}" step="0.1" min="0">
-            <span class="unit">m</span>
+  // ---- Rebuild UI for selected profile ----
+  function buildUI(profile){
+    dynamicInputs.innerHTML = '';
+    state = { profile };
+
+    if (profile === 'area') {
+      // Single directional path + single hazard zone (L x W)
+      dynamicInputs.innerHTML = `
+        <div class="section-title">🧭 Directional strip run (1 row wide)</div>
+        <div class="row-group">
+          <div class="input-row single">
+            <div class="input-group">
+              <label>Path length</label>
+              <div class="input-wrapper"><input type="number" id="areaDirLen" value="10" step="0.1" min="0"><span class="unit">m</span></div>
+            </div><div></div>
           </div>
         </div>
-        <div class="input-group">
-          <label>Zone width</label>
-          <div class="input-wrapper">
-            <input type="number" class="haz-wid" value="${wid}" step="0.1" min="0">
-            <span class="unit">m</span>
+        <div class="section-title">⚠️ Hazard / stop zone (full area filled)</div>
+        <div class="row-group">
+          <div class="input-row">
+            <div class="input-group">
+              <label>Zone length</label>
+              <div class="input-wrapper"><input type="number" id="areaHazLen" value="1.2" step="0.1" min="0"><span class="unit">m</span></div>
+            </div>
+            <div class="input-group">
+              <label>Zone width</label>
+              <div class="input-wrapper"><input type="number" id="areaHazWid" value="2.0" step="0.1" min="0"><span class="unit">m</span></div>
+            </div><div></div>
           </div>
         </div>
-        <div></div>
-      </div>
-    `;
-    wrap.querySelector('.btn-remove').addEventListener('click', () => {
-      wrap.remove();
-      if (hazardList.children.length === 0) hazardList.appendChild(createHazardRow());
-      calculate();
-    });
-    wrap.querySelectorAll('input').forEach(i => i.addEventListener('input', calculate));
-    return wrap;
+      `;
+      document.querySelectorAll('#dynamicInputs input').forEach(i => i.addEventListener('input', calculate));
+      brassRow.style.display = 'none';
+    }
+
+    else if (profile === 'uae') {
+      dynamicInputs.innerHTML = `
+        <div class="section-title">🧭 Directional strip runs (3 strips wide)</div>
+        <div class="row-group">
+          <div class="input-row">
+            <div class="input-group">
+              <label>Run length</label>
+              <div class="input-wrapper"><input type="number" id="uaeDirLen" value="10" step="0.1" min="0"><span class="unit">m</span></div>
+            </div>
+            <div class="input-group">
+              <label>Strips wide</label>
+              <div class="input-wrapper"><input type="number" id="uaeDirRows" value="3" step="1" min="1"><span class="unit">rows</span></div>
+            </div><div></div>
+          </div>
+        </div>
+        <div class="section-title">⚠️ Hazard / stop stud pads (grid around brass band)</div>
+        <div class="row-group">
+          <div class="input-row">
+            <div class="input-group">
+              <label>Pad width (across path)</label>
+              <div class="input-wrapper"><input type="number" id="uaePadWidth" value="0.75" step="0.05" min="0"><span class="unit">m</span></div>
+            </div>
+            <div class="input-group">
+              <label>Pad depth (along path)</label>
+              <div class="input-wrapper"><input type="number" id="uaePadDepth" value="0.75" step="0.05" min="0"><span class="unit">m</span></div>
+            </div>
+            <div></div>
+          </div>
+          <div class="input-row single">
+            <div class="input-group">
+              <label>Number of pads (doors, elevators, junctions, stairs)</label>
+              <div class="input-wrapper"><input type="number" id="uaePadCount" value="4" step="1" min="0"><span class="unit">pads</span></div>
+            </div><div></div>
+          </div>
+        </div>
+      `;
+      document.querySelectorAll('#dynamicInputs input').forEach(i => i.addEventListener('input', calculate));
+      brassRow.style.display = 'flex';
+    }
+
+    else { // custom / empty
+      dynamicInputs.innerHTML = `
+        <div class="empty-msg">✏️ Custom / Empty layout — enter your own piece counts below.<br><small>This profile is a blank canvas for a future site-defined layout.</small></div>
+        <div class="section-title">🧭 Directional strips (manual)</div>
+        <div class="row-group">
+          <div class="input-row single">
+            <div class="input-group">
+              <label>Number of strips (base, before wastage)</label>
+              <div class="input-wrapper"><input type="number" id="customStrips" value="0" step="1" min="0"><span class="unit">pcs</span></div>
+            </div><div></div>
+          </div>
+        </div>
+        <div class="section-title">⚠️ Hazard / stop studs (manual)</div>
+        <div class="row-group">
+          <div class="input-row single">
+            <div class="input-group">
+              <label>Number of studs (base, before wastage)</label>
+              <div class="input-wrapper"><input type="number" id="customStuds" value="0" step="1" min="0"><span class="unit">pcs</span></div>
+            </div><div></div>
+          </div>
+        </div>
+      `;
+      document.querySelectorAll('#dynamicInputs input').forEach(i => i.addEventListener('input', calculate));
+      brassRow.style.display = 'none';
+    }
+
+    profileDesc.textContent = DESCRIPTIONS[profile];
+    calculate();
   }
 
   // ---- Calculate ----
   function calculate(){
-    // Directional: strips cover length
-    let totalDirLength = 0, baseDir = 0;
-    directionalList.querySelectorAll('.dir-length').forEach(inp => {
-      const L = safeFloat(inp.value, 0);
-      totalDirLength += L;
-      baseDir += Math.ceil(L / STRIP_LENGTH_M);
-    });
+    const profile = state.profile;
+    let baseStrips = 0, baseStuds = 0, brassLength = 0;
+    let stripSub = 'base: 0', studSub = 'base: 0';
 
-    // Hazard: studs cover area
-    let totalHazardArea = 0, baseHazard = 0;
-    hazardList.querySelectorAll('.row-group').forEach(group => {
-      const L = safeFloat(group.querySelector('.haz-len').value, 0);
-      const W = safeFloat(group.querySelector('.haz-wid').value, 0);
-      const area = L * W;
-      totalHazardArea += area;
-      baseHazard += Math.ceil(area / STUD_AREA_M2);
-    });
+    if (profile === 'area') {
+      const L = safeFloat(document.getElementById('areaDirLen')?.value, 0);
+      const hL = safeFloat(document.getElementById('areaHazLen')?.value, 0);
+      const hW = safeFloat(document.getElementById('areaHazWid')?.value, 0);
+
+      baseStrips = Math.ceil(L / STRIP_LENGTH_M);
+      baseStuds = Math.ceil((hL * hW) / STUD_AREA_M2);
+
+      stripSub = `base: ${baseStrips} · length ${L.toFixed(2)} m`;
+      studSub = `base: ${baseStuds} · area ${(hL*hW).toFixed(2)} m²`;
+    }
+
+    else if (profile === 'uae') {
+      const L = safeFloat(document.getElementById('uaeDirLen')?.value, 0);
+      const rows = Math.max(1, Math.round(safeFloat(document.getElementById('uaeDirRows')?.value, DEFAULT_DIR_ROWS)));
+      const pW = safeFloat(document.getElementById('uaePadWidth')?.value, 0);
+      const pD = safeFloat(document.getElementById('uaePadDepth')?.value, 0);
+      const padCount = Math.max(0, Math.round(safeFloat(document.getElementById('uaePadCount')?.value, 0)));
+
+      // Strips: length per row, × rows wide
+      const stripsPerRow = Math.ceil(L / STRIP_LENGTH_M);
+      baseStrips = stripsPerRow * rows;
+
+      // Studs per pad: grid count minus center brass band area
+      const gridStuds = Math.floor(pW / STUD_PITCH_M) * Math.floor(pD / STUD_PITCH_M);
+      // Remove studs that fall inside the brass band strip (band width ≈ 0.11 m across the pad width)
+      const bandStuds = Math.floor(BRASS_WIDTH_M / STUD_PITCH_M) * Math.floor(pD / STUD_PITCH_M);
+      const studsPerPad = Math.max(0, gridStuds - bandStuds);
+      baseStuds = studsPerPad * padCount;
+
+      // Brass band length: directional run + pad centerlines (approx depth per pad)
+      brassLength = L + (padCount * pD);
+
+      stripSub = `base: ${baseStrips} · ${rows} row(s) × ${stripsPerRow} pcs`;
+      studSub = `base: ${baseStuds} · ${studsPerPad} per pad × ${padCount} pads`;
+    }
+
+    else { // custom
+      baseStrips = Math.max(0, Math.round(safeFloat(document.getElementById('customStrips')?.value, 0)));
+      baseStuds = Math.max(0, Math.round(safeFloat(document.getElementById('customStuds')?.value, 0)));
+      stripSub = `base: ${baseStrips} (manual)`;
+      studSub = `base: ${baseStuds} (manual)`;
+      brassLength = 0;
+    }
 
     // Wastage
     let wast = safeFloat(wastageInput.value, 10);
     wast = Math.min(Math.max(wast, 0), 50);
-    const factor = 1 + wast/100;
+    const factor = 1 + wast / 100;
 
-    const totalDir = Math.ceil(baseDir * factor);
-    const totalHazard = Math.ceil(baseHazard * factor);
+    const totalStrips = Math.ceil(baseStrips * factor);
+    const totalStuds = Math.ceil(baseStuds * factor);
 
-    dirResultEl.innerHTML = `${totalDir} <small>pcs</small>`;
-    hazardResultEl.innerHTML = `${totalHazard} <small>pcs</small>`;
-    dirBaseEl.textContent = `base: ${baseDir} · total length ${totalDirLength.toFixed(2)} m`;
-    hazardBaseEl.textContent = `base: ${baseHazard} · total area ${totalHazardArea.toFixed(2)} m²`;
+    dirResultEl.innerHTML = `${totalStrips} <small>pcs</small>`;
+    hazardResultEl.innerHTML = `${totalStuds} <small>pcs</small>`;
+    dirBaseEl.textContent = stripSub;
+    hazardBaseEl.textContent = studSub;
+
+    if (profile === 'uae') {
+      brassRow.style.display = 'flex';
+      brassResultEl.textContent = `${brassLength.toFixed(2)} m`;
+    } else {
+      brassRow.style.display = 'none';
+    }
   }
 
-  // ---- Add / Remove ----
-  addDirectionalBtn.addEventListener('click', () => { directionalList.appendChild(createDirectionalRow(5)); calculate(); });
-  addHazardBtn.addEventListener('click', () => { hazardList.appendChild(createHazardRow()); calculate(); });
-
-  // ---- Reset ----
-  resetBtn.addEventListener('click', () => {
-    directionalList.innerHTML = '';
-    hazardList.innerHTML = '';
-    directionalList.appendChild(createDirectionalRow(10));
-    hazardList.appendChild(createHazardRow(1.2, 2.0));
+  // ---- Reset current profile ----
+  function resetCurrent(){
+    const p = profileSelect.value;
+    if (p === 'area') {
+      document.getElementById('areaDirLen').value = '10';
+      document.getElementById('areaHazLen').value = '1.2';
+      document.getElementById('areaHazWid').value = '2.0';
+    } else if (p === 'uae') {
+      document.getElementById('uaeDirLen').value = '10';
+      document.getElementById('uaeDirRows').value = '3';
+      document.getElementById('uaePadWidth').value = '0.75';
+      document.getElementById('uaePadDepth').value = '0.75';
+      document.getElementById('uaePadCount').value = '4';
+    } else {
+      document.getElementById('customStrips').value = '0';
+      document.getElementById('customStuds').value = '0';
+    }
     wastageInput.value = '10';
     calculate();
-  });
+  }
 
+  profileSelect.addEventListener('change', () => buildUI(profileSelect.value));
   wastageInput.addEventListener('input', calculate);
+  resetBtn.addEventListener('click', resetCurrent);
 
-  // ---- Init ----
-  directionalList.appendChild(createDirectionalRow(10));
-  hazardList.appendChild(createHazardRow(1.2, 2.0));
-  calculate();
+  // Init
+  buildUI(profileSelect.value);
 })();
 </script>
 </body>
