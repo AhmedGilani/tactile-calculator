@@ -56,7 +56,7 @@
 <body>
 <div class="card">
   <h1>🧱 Tactile calculator</h1>
-  <div class="subhead">Dubai code · multiple directional paths + hazard / stop indicators · wastage applied per project</div>
+  <div class="subhead">Dubai code · counts individual <strong>studs</strong> &amp; <strong>strips</strong> · wastage applied per project</div>
 
   <!-- DIRECTIONAL -->
   <div class="section-title">🧭 Directional strips (linear guidance)</div>
@@ -64,7 +64,7 @@
   <button class="btn-add" id="addDirectional">＋ Add directional path</button>
 
   <!-- HAZARD / STOP -->
-  <div class="section-title">⚠️ Hazard / Stop indicators (full area coverage)</div>
+  <div class="section-title">⚠️ Hazard / Stop indicators (studs)</div>
   <div id="hazardList"></div>
   <button class="btn-add" id="addHazard">＋ Add hazard zone</button>
 
@@ -83,20 +83,20 @@
   <!-- RESULTS -->
   <div class="results">
     <div class="result-item">
-      <span class="label">🧭 Directional tiles</span>
+      <span class="label">🧭 Directional strips</span>
       <div class="value" id="dirResult">0 <small>pcs</small></div>
       <span class="sub" id="dirBase">base: 0 · total length 0 m</span>
     </div>
     <div class="result-item">
-      <span class="label">⚠️ Hazard / stop tiles</span>
+      <span class="label">⚠️ Hazard / stop studs</span>
       <div class="value" id="hazardResult">0 <small>pcs</small></div>
       <span class="sub" id="hazardBase">base: 0 · total area 0 m²</span>
     </div>
   </div>
 
   <div class="note">
-    <span>directional · 300 mm per tile</span>
-    <span>hazard · 300×300 mm (0.09 m²)</span>
+    <span>strip · 280 mm (L) × 35 mm (W)</span>
+    <span>stud · Ø 35 mm</span>
     <span>wastage rounded up</span>
   </div>
 
@@ -118,12 +118,14 @@
   const hazardBaseEl = document.getElementById('hazardBase');
   const resetBtn = document.getElementById('resetBtn');
 
-  const DIR_TILE_LENGTH = 0.30;    // 300 mm per directional tile
-  const HAZARD_TILE_AREA = 0.09;   // 300x300 mm = 0.09 m²
+  // ---- Piece dimensions ----
+  const STRIP_LENGTH_M = 0.280;                                      // 280 mm long
+  const STUD_DIAMETER_M = 0.035;                                     // 35 mm diameter
+  const STUD_AREA_M2 = Math.PI * Math.pow(STUD_DIAMETER_M / 2, 2);   // ≈ 0.000962 m²
 
   function safeFloat(v, def=0){ const n = parseFloat(v); return isNaN(n)||n<0 ? def : n; }
 
-  // ---- Build a directional row ----
+  // ---- Directional row ----
   function createDirectionalRow(value = 10) {
     const wrap = document.createElement('div');
     wrap.className = 'row-group';
@@ -146,17 +148,14 @@
     `;
     wrap.querySelector('.btn-remove').addEventListener('click', () => {
       wrap.remove();
-      // keep at least one row
-      if (directionalList.children.length === 0) {
-        directionalList.appendChild(createDirectionalRow(10));
-      }
+      if (directionalList.children.length === 0) directionalList.appendChild(createDirectionalRow(10));
       calculate();
     });
     wrap.querySelector('input').addEventListener('input', calculate);
     return wrap;
   }
 
-  // ---- Build a hazard row ----
+  // ---- Hazard row ----
   function createHazardRow(len = 1.2, wid = 2.0) {
     const wrap = document.createElement('div');
     wrap.className = 'row-group';
@@ -186,35 +185,31 @@
     `;
     wrap.querySelector('.btn-remove').addEventListener('click', () => {
       wrap.remove();
-      if (hazardList.children.length === 0) {
-        hazardList.appendChild(createHazardRow());
-      }
+      if (hazardList.children.length === 0) hazardList.appendChild(createHazardRow());
       calculate();
     });
     wrap.querySelectorAll('input').forEach(i => i.addEventListener('input', calculate));
     return wrap;
   }
 
-  // ---- Calculate all ----
+  // ---- Calculate ----
   function calculate(){
-    // Directional
-    let totalDirLength = 0;
-    let baseDir = 0;
+    // Directional: strips cover length
+    let totalDirLength = 0, baseDir = 0;
     directionalList.querySelectorAll('.dir-length').forEach(inp => {
       const L = safeFloat(inp.value, 0);
       totalDirLength += L;
-      baseDir += Math.ceil(L / DIR_TILE_LENGTH);
+      baseDir += Math.ceil(L / STRIP_LENGTH_M);
     });
 
-    // Hazard
-    let totalHazardArea = 0;
-    let baseHazard = 0;
+    // Hazard: studs cover area
+    let totalHazardArea = 0, baseHazard = 0;
     hazardList.querySelectorAll('.row-group').forEach(group => {
       const L = safeFloat(group.querySelector('.haz-len').value, 0);
       const W = safeFloat(group.querySelector('.haz-wid').value, 0);
       const area = L * W;
       totalHazardArea += area;
-      baseHazard += Math.ceil(area / HAZARD_TILE_AREA);
+      baseHazard += Math.ceil(area / STUD_AREA_M2);
     });
 
     // Wastage
@@ -232,14 +227,8 @@
   }
 
   // ---- Add / Remove ----
-  addDirectionalBtn.addEventListener('click', () => {
-    directionalList.appendChild(createDirectionalRow(5));
-    calculate();
-  });
-  addHazardBtn.addEventListener('click', () => {
-    hazardList.appendChild(createHazardRow());
-    calculate();
-  });
+  addDirectionalBtn.addEventListener('click', () => { directionalList.appendChild(createDirectionalRow(5)); calculate(); });
+  addHazardBtn.addEventListener('click', () => { hazardList.appendChild(createHazardRow()); calculate(); });
 
   // ---- Reset ----
   resetBtn.addEventListener('click', () => {
