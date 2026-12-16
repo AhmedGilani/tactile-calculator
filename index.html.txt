@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dubai Code · Tactile Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1.5rem;
+        }
+
+        .card {
+            background: #ffffff;
+            max-width: 720px;
+            width: 100%;
+            border-radius: 2rem;
+            box-shadow: 0 15px 35px rgba(0, 20, 30, 0.08), 0 5px 12px rgba(0, 0, 0, 0.02);
+            padding: 2rem 2rem 2.2rem;
+            transition: all 0.2s ease;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #0b2b3c;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .subhead {
+            font-size: 0.95rem;
+            color: #3a5f6f;
+            border-left: 4px solid #2e9cc9;
+            padding-left: 0.9rem;
+            margin-bottom: 2rem;
+            font-weight: 400;
+            background: #f0f7fc;
+            padding: 0.6rem 1rem;
+            border-radius: 0 12px 12px 0;
+            line-height: 1.4;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            margin-bottom: 1.6rem;
+        }
+
+        label {
+            font-weight: 500;
+            color: #1e4e63;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        label i {
+            font-style: normal;
+            font-size: 0.9rem;
+            color: #2e9cc9;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            font-size: 1.2rem;
+            border: 2px solid #d9e6ed;
+            border-radius: 18px;
+            background: #ffffff;
+            transition: border 0.15s, box-shadow 0.15s;
+            outline: none;
+            font-weight: 500;
+            color: #0a2a38;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .input-wrapper input:focus {
+            border-color: #2e9cc9;
+            box-shadow: 0 0 0 4px rgba(46, 156, 201, 0.15);
+        }
+
+        .input-wrapper input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        .input-wrapper input[type="number"]::-webkit-outer-spin-button,
+        .input-wrapper input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .unit {
+            position: absolute;
+            right: 1.2rem;
+            font-size: 0.95rem;
+            color: #5d7f8f;
+            font-weight: 500;
+            background: #f0f7fc;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            pointer-events: none;
+            letter-spacing: 0.01em;
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .wastage-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f2f9ff;
+            padding: 0.8rem 1.2rem;
+            border-radius: 50px;
+            margin: 1.4rem 0 1.8rem;
+            border: 1px dashed #b8d7e8;
+        }
+
+        .wastage-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            color: #0e4055;
+        }
+
+        .wastage-badge {
+            background: #e3f0f8;
+            padding: 0.15rem 0.7rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            color: #1b6988;
+            font-weight: 600;
+        }
+
+        .wastage-control {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .wastage-control input {
+            width: 85px;
+            text-align: center;
+            padding: 0.5rem 0.3rem;
+            font-size: 1rem;
+            border: 2px solid #cbe0ec;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #0a2a38;
+            background: white;
+            outline: none;
+            transition: 0.1s;
+        }
+
+        .wastage-control input:focus {
+            border-color: #2e9cc9;
+            box-shadow: 0 0 0 3px rgba(46,156,201,0.15);
+        }
+
+        .wastage-control span {
+            font-weight: 500;
+            color: #295e75;
+        }
+
+        .results {
+            background: #e5f3fa;
+            border-radius: 28px;
+            padding: 1.6rem 1.5rem;
+            margin-top: 0.6rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #cde2ef;
+        }
+
+        .result-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .result-item .label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #2a6177;
+            font-weight: 600;
+        }
+
+        .result-item .value {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #0b2b3c;
+            line-height: 1;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: baseline;
+            gap: 0.3rem;
+        }
+
+        .result-item .value small {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #2e7a97;
+            letter-spacing: 0.01em;
+        }
+
+        .result-item .sub {
+            font-size: 0.8rem;
+            color: #3b6f85;
+            margin-top: 0.2rem;
+        }
+
+        .divider {
+            width: 1px;
+            background: #b8d4e5;
+            align-self: stretch;
+            margin: 0 0.5rem;
+        }
+
+        .note {
+            font-size: 0.78rem;
+            color: #476e80;
+            margin-top: 1.2rem;
+            text-align: center;
+            border-top: 1px solid #d3e5f0;
+            padding-top: 1.2rem;
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .note span {
+            background: #eaf3f9;
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+
+        .btn-reset {
+            background: transparent;
+            border: none;
+            color: #2e7a97;
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: background 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .btn-reset:hover {
+            background: #d9eaf3;
+        }
+
+        .flex-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 0.3rem;
+        }
+
+        @media (max-width: 550px) {
+            .card {
+                padding: 1.5rem;
+            }
+            .grid-2col {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .results {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.2rem;
+            }
+            .divider {
+                display: none;
+            }
+            .result-item .value {
+                font-size: 2rem;
+            }
+            .wastage-row {
+                flex-wrap: wrap;
+                border-radius: 30px;
+                gap: 0.8rem;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>
+            <span>🧱</span> Tactile estimator
+        </h1>
+        <div class="subhead">
+            Dubai code · directional warning studs + strips · 10% wastage applied
+        </div>
+
+        <!-- main inputs -->
+        <div class="grid-2col">
+            <div class="input-group">
+                <label><i>①</i> Linear distance (studs)</label>
+                <div class="input-wrapper">
+                    <input type="number" id="studDistance" value="10.0" step="0.1" min="0" placeholder="0.0">
+                    <span class="unit">m</span>
+                </div>
+            </div>
+            <div class="input-group">
+                <label><i>②</i> Linear distance (strips)</label>
+                <div class="input-wrapper">
+                    <input type="number" id="stripDistance" value="6.0" step="0.1" min="0" placeholder="0.0">
+                    <span class="unit">m</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- wastage row (per project) -->
+        <div class="wastage-row">
+            <div class="wastage-label">
+                <span>⚠️ Wastage allowance</span>
+                <span class="wastage-badge">per project</span>
+            </div>
+            <div class="wastage-control">
+                <input type="number" id="wastagePercent" value="10" step="0.5" min="0" max="30">
+                <span>%</span>
+            </div>
+        </div>
+
+        <!-- results -->
+        <div class="results">
+            <div class="result-item">
+                <span class="label">Directional studs</span>
+                <div class="value" id="studsResult">0 <small>pcs</small></div>
+                <span class="sub">total incl. wastage</span>
+            </div>
+            <div class="divider"></div>
+            <div class="result-item">
+                <span class="label">Directional strips</span>
+                <div class="value" id="stripsResult">0 <small>pcs</small></div>
+                <span class="sub">total incl. wastage</span>
+            </div>
+        </div>
+
+        <!-- note & reset -->
+        <div class="note">
+            <span>📐 Dubai code: 1 stud ≈ 0.25 m spacing</span>
+            <span>📏 1 strip ≈ 0.30 m length</span>
+        </div>
+        <div class="flex-row">
+            <button class="btn-reset" id="resetBtn">
+                ⟲ Reset defaults
+            </button>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // DOM elements
+            const studDistanceInput = document.getElementById('studDistance');
+            const stripDistanceInput = document.getElementById('stripDistance');
+            const wastageInput = document.getElementById('wastagePercent');
+            const studsResultEl = document.getElementById('studsResult');
+            const stripsResultEl = document.getElementById('stripsResult');
+            const resetBtn = document.getElementById('resetBtn');
+
+            // Dubai code constants (spacing / coverage)
+            // Directional warning studs: typical spacing 250 mm = 0.25 m
+            // So number of studs = linear distance / 0.25 (rounded up)
+            const STUD_SPACING_M = 0.25;        // meters per stud
+            // Directional warning strips: typical length per strip 300 mm = 0.3 m
+            // Number of strips = linear distance / 0.3 (rounded up)
+            const STRIP_LENGTH_M = 0.30;        // meters per strip
+
+            // Helper: parse float safely, default to 0
+            function safeFloat(value, defaultValue = 0) {
+                const num = parseFloat(value);
+                return isNaN(num) || num < 0 ? defaultValue : num;
+            }
+
+            // Core calculation with wastage
+            function calculate() {
+                // Read distances (in meters)
+                let studDist = safeFloat(studDistanceInput.value, 0);
+                let stripDist = safeFloat(stripDistanceInput.value, 0);
+
+                // Read wastage percentage (default 10%)
+                let wastagePercent = safeFloat(wastageInput.value, 10);
+                // Keep wastage sane (0–50) but we allow up to 30 in UI, still handle
+                if (wastagePercent > 50) wastagePercent = 50; // safety
+                if (wastagePercent < 0) wastagePercent = 0;
+
+                // Calculate base number of pieces (without wastage)
+                // Dubai code: studs spaced at 0.25m -> number of studs = ceil(distance / 0.25)
+                // But if distance is 0, we want 0 pieces (not 0 after ceil? ceil(0) = 0, fine)
+                const baseStuds = Math.ceil(studDist / STUD_SPACING_M);
+                const baseStrips = Math.ceil(stripDist / STRIP_LENGTH_M);
+
+                // Apply wastage (round up to whole pieces to be safe)
+                const wastageFactor = 1 + (wastagePercent / 100);
+                const totalStuds = Math.ceil(baseStuds * wastageFactor);
+                const totalStrips = Math.ceil(baseStrips * wastageFactor);
+
+                // Update DOM with results
+                studsResultEl.innerHTML = `${totalStuds} <small>pcs</small>`;
+                stripsResultEl.innerHTML = `${totalStrips} <small>pcs</small>`;
+
+                // Optional: if you want to show base values somewhere, but not needed.
+            }
+
+            // Reset to default values and recalc
+            function resetToDefaults() {
+                studDistanceInput.value = '10.0';
+                stripDistanceInput.value = '6.0';
+                wastageInput.value = '10';
+                calculate();
+            }
+
+            // Attach event listeners (input for immediate feedback)
+            studDistanceInput.addEventListener('input', calculate);
+            stripDistanceInput.addEventListener('input', calculate);
+            wastageInput.addEventListener('input', calculate);
+            resetBtn.addEventListener('click', resetToDefaults);
+
+            // Initial calculation on page load
+            calculate();
+
+            // Optional: handle empty input -> treat as 0
+            studDistanceInput.addEventListener('blur', function() {
+                if (this.value.trim() === '' || isNaN(parseFloat(this.value))) {
+                    this.value = '0';
+                    calculate();
+                }
+            });
+            stripDistanceInput.addEventListener('blur', function() {
+                if (this.value.trim() === '' || isNaN(parseFloat(this.value))) {
+                    this.value = '0';
+                    calculate();
+                }
+            });
+            wastageInput.addEventListener('blur', function() {
+                if (this.value.trim() === '' || isNaN(parseFloat(this.value))) {
+                    this.value = '10';
+                    calculate();
+                } else {
+                    let val = parseFloat(this.value);
+                    if (val < 0) this.value = '0';
+                    if (val > 30) this.value = '30'; // UI limit
+                    calculate();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
