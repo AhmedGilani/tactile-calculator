@@ -7,30 +7,35 @@
 <style>
   * { margin:0; padding:0; box-sizing:border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
   body { background:#f4f7fc; display:flex; justify-content:center; align-items:flex-start; min-height:100vh; padding:2rem 1.2rem; }
-  .card { background:#fff; max-width:820px; width:100%; border-radius:2rem; box-shadow:0 15px 35px rgba(0,20,30,0.08); padding:2rem 2rem 2.2rem; }
+  .card { background:#fff; max-width:860px; width:100%; border-radius:2rem; box-shadow:0 15px 35px rgba(0,20,30,0.08); padding:2rem 2rem 2.2rem; }
   h1 { font-size:1.8rem; font-weight:600; color:#0b2b3c; display:flex; align-items:center; gap:.5rem; margin-bottom:.3rem; }
-  .subhead { font-size:.9rem; color:#3a5f6f; border-left:4px solid #2e9cc9; padding:.6rem 1rem; margin-bottom:1.8rem; background:#f0f7fc; border-radius:0 12px 12px 0; line-height:1.4; }
-  .section-title { font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; color:#2e7a97; font-weight:700; margin:1.6rem 0 .8rem; display:flex; align-items:center; gap:.4rem; }
-  .section-title:first-of-type { margin-top:.4rem; }
-  .grid-2col { display:grid; grid-template-columns:1fr 1fr; gap:1.1rem; }
-  .input-group { display:flex; flex-direction:column; gap:.35rem; }
-  label { font-weight:500; color:#1e4e63; font-size:.85rem; }
+  .subhead { font-size:.9rem; color:#3a5f6f; border-left:4px solid #2e9cc9; padding:.6rem 1rem; margin-bottom:1.6rem; background:#f0f7fc; border-radius:0 12px 12px 0; line-height:1.4; }
+  .section-title { font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; color:#2e7a97; font-weight:700; margin:1.4rem 0 .7rem; display:flex; align-items:center; gap:.4rem; }
+  .row-group { background:#fafdff; border:1px solid #e1eef5; border-radius:16px; padding:1rem 1rem .6rem; margin-bottom:1rem; }
+  .row-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:.7rem; }
+  .row-header .tag { font-size:.75rem; font-weight:600; color:#2e7a97; background:#eaf3f9; padding:.2rem .7rem; border-radius:20px; }
+  .input-row { display:grid; grid-template-columns:1fr 1fr auto; gap:.7rem; align-items:end; margin-bottom:.7rem; }
+  .input-row.single { grid-template-columns:1fr auto; }
+  .input-group { display:flex; flex-direction:column; gap:.3rem; }
+  label { font-weight:500; color:#1e4e63; font-size:.8rem; }
   .input-wrapper { position:relative; display:flex; align-items:center; }
-  .input-wrapper input { width:100%; padding:.9rem 1rem; font-size:1.05rem; border:2px solid #d9e6ed; border-radius:14px; background:#fff; transition:.15s; outline:none; font-weight:500; color:#0a2a38; }
-  .input-wrapper input:focus { border-color:#2e9cc9; box-shadow:0 0 0 4px rgba(46,156,201,.15); }
+  .input-wrapper input { width:100%; padding:.75rem .9rem; font-size:1rem; border:2px solid #d9e6ed; border-radius:12px; background:#fff; transition:.15s; outline:none; font-weight:500; color:#0a2a38; }
+  .input-wrapper input:focus { border-color:#2e9cc9; box-shadow:0 0 0 3px rgba(46,156,201,.15); }
   .input-wrapper input[type=number]::-webkit-outer-spin-button,
   .input-wrapper input[type=number]::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
   .input-wrapper input[type=number] { -moz-appearance:textfield; }
-  .unit { position:absolute; right:1rem; font-size:.85rem; color:#5d7f8f; background:#f0f7fc; padding:.2rem .6rem; border-radius:20px; pointer-events:none; }
-  .hazard-block { background:#fff7f5; border:1px solid #f5d6ce; border-radius:18px; padding:1.2rem 1.2rem 1rem; margin-bottom:1rem; }
-  .directional-block { background:#f4fbf6; border:1px solid #cfe8d6; border-radius:18px; padding:1.2rem 1.2rem 1rem; margin-bottom:1rem; }
+  .unit { position:absolute; right:.8rem; font-size:.78rem; color:#5d7f8f; background:#f0f7fc; padding:.15rem .5rem; border-radius:16px; pointer-events:none; }
+  .btn-remove { background:#fdecea; border:none; color:#c0392b; width:36px; height:36px; border-radius:10px; font-size:1.1rem; cursor:pointer; font-weight:700; transition:.15s; }
+  .btn-remove:hover { background:#f9d6d1; }
+  .btn-add { background:#eaf3f9; border:none; color:#2e7a97; font-weight:600; font-size:.85rem; padding:.55rem 1rem; border-radius:10px; cursor:pointer; transition:.15s; margin-bottom:1rem; }
+  .btn-add:hover { background:#d9eaf3; }
   .wastage-row { display:flex; align-items:center; justify-content:space-between; background:#f2f9ff; padding:.9rem 1.2rem; border-radius:50px; margin:1.4rem 0 1.6rem; border:1px dashed #b8d7e8; flex-wrap:wrap; gap:.6rem; }
   .wastage-label { display:flex; align-items:center; gap:.5rem; font-weight:500; color:#0e4055; }
   .wastage-badge { background:#e3f0f8; padding:.15rem .7rem; border-radius:30px; font-size:.75rem; color:#1b6988; font-weight:600; }
   .wastage-control { display:flex; align-items:center; gap:.6rem; }
   .wastage-control input { width:85px; text-align:center; padding:.5rem; font-size:1rem; border:2px solid #cbe0ec; border-radius:40px; font-weight:600; color:#0a2a38; background:#fff; outline:none; }
   .wastage-control input:focus { border-color:#2e9cc9; }
-  .results { background:#e5f3fa; border-radius:24px; padding:1.4rem 1.4rem; margin-top:.5rem; display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; border:1px solid #cde2ef; }
+  .results { background:#e5f3fa; border-radius:24px; padding:1.4rem; margin-top:.5rem; display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; border:1px solid #cde2ef; }
   .result-item { display:flex; flex-direction:column; gap:.2rem; }
   .result-item .label { font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:#2a6177; font-weight:700; }
   .result-item .value { font-size:2rem; font-weight:700; color:#0b2b3c; line-height:1.1; }
@@ -38,11 +43,11 @@
   .result-item .sub { font-size:.75rem; color:#3b6f85; }
   .note { font-size:.75rem; color:#476e80; margin-top:1.2rem; text-align:center; border-top:1px solid #d3e5f0; padding-top:1.1rem; display:flex; justify-content:center; gap:.6rem; flex-wrap:wrap; }
   .note span { background:#eaf3f9; padding:.25rem .9rem; border-radius:40px; font-weight:500; }
-  .flex-row { display:flex; justify-content:flex-end; margin-top:.6rem; }
+  .flex-row { display:flex; justify-content:space-between; margin-top:.6rem; align-items:center; }
   .btn-reset { background:transparent; border:none; color:#2e7a97; font-weight:500; font-size:.9rem; padding:.5rem 1rem; border-radius:40px; cursor:pointer; }
   .btn-reset:hover { background:#d9eaf3; }
   @media (max-width:600px) {
-    .grid-2col { grid-template-columns:1fr; }
+    .input-row { grid-template-columns:1fr; }
     .results { grid-template-columns:1fr; }
     .result-item .value { font-size:1.7rem; }
   }
@@ -51,51 +56,17 @@
 <body>
 <div class="card">
   <h1>🧱 Tactile calculator</h1>
-  <div class="subhead">Dubai code · hazard/warning + directional · wastage applied per project</div>
-
-  <!-- HAZARD / WARNING -->
-  <div class="section-title">⚠️ Hazard / Warning tactiles (full area coverage)</div>
-  <div class="hazard-block">
-    <div class="grid-2col">
-      <div class="input-group">
-        <label>Warning zone length</label>
-        <div class="input-wrapper">
-          <input type="number" id="hazardLen" value="1.2" step="0.1" min="0">
-          <span class="unit">m</span>
-        </div>
-      </div>
-      <div class="input-group">
-        <label>Warning zone width</label>
-        <div class="input-wrapper">
-          <input type="number" id="hazardWid" value="2.0" step="0.1" min="0">
-          <span class="unit">m</span>
-        </div>
-      </div>
-    </div>
-    <div style="font-size:.75rem;color:#8a5a4d;margin-top:.7rem;">Tiles cover the full zone · 300×300 mm (0.09 m² each)</div>
-  </div>
+  <div class="subhead">Dubai code · multiple directional paths + hazard / stop indicators · wastage applied per project</div>
 
   <!-- DIRECTIONAL -->
-  <div class="section-title">🧭 Directional tactiles (linear guidance)</div>
-  <div class="directional-block">
-    <div class="grid-2col">
-      <div class="input-group">
-        <label>Guiding path length</label>
-        <div class="input-wrapper">
-          <input type="number" id="dirLen" value="10.0" step="0.1" min="0">
-          <span class="unit">m</span>
-        </div>
-      </div>
-      <div class="input-group">
-        <label>Path width (tiles side by side)</label>
-        <div class="input-wrapper">
-          <input type="number" id="dirWidthTiles" value="1" step="1" min="1">
-          <span class="unit">tiles</span>
-        </div>
-      </div>
-    </div>
-    <div style="font-size:.75rem;color:#3d6b4d;margin-top:.7rem;">Strips laid along the path · 300 mm per tile length · width = 1 tile (300 mm) by default</div>
-  </div>
+  <div class="section-title">🧭 Directional strips (linear guidance)</div>
+  <div id="directionalList"></div>
+  <button class="btn-add" id="addDirectional">＋ Add directional path</button>
+
+  <!-- HAZARD / STOP -->
+  <div class="section-title">⚠️ Hazard / Stop indicators (full area coverage)</div>
+  <div id="hazardList"></div>
+  <button class="btn-add" id="addHazard">＋ Add hazard zone</button>
 
   <!-- WASTAGE -->
   <div class="wastage-row">
@@ -112,20 +83,20 @@
   <!-- RESULTS -->
   <div class="results">
     <div class="result-item">
-      <span class="label">⚠️ Hazard tiles</span>
-      <div class="value" id="hazardResult">0 <small>pcs</small></div>
-      <span class="sub" id="hazardBase">base: 0 · area 0 m²</span>
-    </div>
-    <div class="result-item">
       <span class="label">🧭 Directional tiles</span>
       <div class="value" id="dirResult">0 <small>pcs</small></div>
-      <span class="sub" id="dirBase">base: 0 · length 0 m</span>
+      <span class="sub" id="dirBase">base: 0 · total length 0 m</span>
+    </div>
+    <div class="result-item">
+      <span class="label">⚠️ Hazard / stop tiles</span>
+      <div class="value" id="hazardResult">0 <small>pcs</small></div>
+      <span class="sub" id="hazardBase">base: 0 · total area 0 m²</span>
     </div>
   </div>
 
   <div class="note">
-    <span>Dubai code · hazard 300×300 mm</span>
-    <span>directional 300 mm per tile</span>
+    <span>directional · 300 mm per tile</span>
+    <span>hazard · 300×300 mm (0.09 m²)</span>
     <span>wastage rounded up</span>
   </div>
 
@@ -136,66 +107,155 @@
 
 <script>
 (function(){
-  const hazardLen = document.getElementById('hazardLen');
-  const hazardWid = document.getElementById('hazardWid');
-  const dirLen = document.getElementById('dirLen');
-  const dirWidthTiles = document.getElementById('dirWidthTiles');
+  const directionalList = document.getElementById('directionalList');
+  const hazardList = document.getElementById('hazardList');
+  const addDirectionalBtn = document.getElementById('addDirectional');
+  const addHazardBtn = document.getElementById('addHazard');
   const wastageInput = document.getElementById('wastagePercent');
-  const hazardResultEl = document.getElementById('hazardResult');
   const dirResultEl = document.getElementById('dirResult');
-  const hazardBaseEl = document.getElementById('hazardBase');
+  const hazardResultEl = document.getElementById('hazardResult');
   const dirBaseEl = document.getElementById('dirBase');
+  const hazardBaseEl = document.getElementById('hazardBase');
   const resetBtn = document.getElementById('resetBtn');
 
-  const HAZARD_TILE_AREA = 0.09;   // 300x300 mm tile = 0.09 m²
   const DIR_TILE_LENGTH = 0.30;    // 300 mm per directional tile
+  const HAZARD_TILE_AREA = 0.09;   // 300x300 mm = 0.09 m²
 
   function safeFloat(v, def=0){ const n = parseFloat(v); return isNaN(n)||n<0 ? def : n; }
 
-  function calculate(){
-    const hL = safeFloat(hazardLen.value, 0);
-    const hW = safeFloat(hazardWid.value, 0);
-    const dL = safeFloat(dirLen.value, 0);
-    const dW = Math.max(1, Math.round(safeFloat(dirWidthTiles.value, 1))); // at least 1 tile wide
-    let wast = safeFloat(wastageInput.value, 10);
-    wast = Math.min(Math.max(wast, 0), 50);
-
-    // Hazard: area-based tiles
-    const area = hL * hW;
-    const baseHazard = Math.ceil(area / HAZARD_TILE_AREA);
-
-    // Directional: length-based tiles × width
-    const baseDir = Math.ceil(dL / DIR_TILE_LENGTH) * dW;
-
-    // Apply wastage, round up
-    const factor = 1 + wast/100;
-    const totalHazard = Math.ceil(baseHazard * factor);
-    const totalDir = Math.ceil(baseDir * factor);
-
-    hazardResultEl.innerHTML = `${totalHazard} <small>pcs</small>`;
-    dirResultEl.innerHTML = `${totalDir} <small>pcs</small>`;
-    hazardBaseEl.textContent = `base: ${baseHazard} · area ${area.toFixed(2)} m²`;
-    dirBaseEl.textContent = `base: ${baseDir} · length ${dL.toFixed(2)} m`;
-  }
-
-  function reset(){
-    hazardLen.value = '1.2';
-    hazardWid.value = '2.0';
-    dirLen.value = '10.0';
-    dirWidthTiles.value = '1';
-    wastageInput.value = '10';
-    calculate();
-  }
-
-  [hazardLen, hazardWid, dirLen, dirWidthTiles, wastageInput].forEach(el => {
-    el.addEventListener('input', calculate);
-    el.addEventListener('blur', () => {
-      if (el.value.trim()==='' || isNaN(parseFloat(el.value))) el.value = el.min || '0';
+  // ---- Build a directional row ----
+  function createDirectionalRow(value = 10) {
+    const wrap = document.createElement('div');
+    wrap.className = 'row-group';
+    wrap.dataset.type = 'directional';
+    wrap.innerHTML = `
+      <div class="row-header">
+        <span class="tag">directional path</span>
+        <button class="btn-remove" title="Remove">×</button>
+      </div>
+      <div class="input-row single">
+        <div class="input-group">
+          <label>Path length</label>
+          <div class="input-wrapper">
+            <input type="number" class="dir-length" value="${value}" step="0.1" min="0">
+            <span class="unit">m</span>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    `;
+    wrap.querySelector('.btn-remove').addEventListener('click', () => {
+      wrap.remove();
+      // keep at least one row
+      if (directionalList.children.length === 0) {
+        directionalList.appendChild(createDirectionalRow(10));
+      }
       calculate();
     });
-  });
-  resetBtn.addEventListener('click', reset);
+    wrap.querySelector('input').addEventListener('input', calculate);
+    return wrap;
+  }
 
+  // ---- Build a hazard row ----
+  function createHazardRow(len = 1.2, wid = 2.0) {
+    const wrap = document.createElement('div');
+    wrap.className = 'row-group';
+    wrap.dataset.type = 'hazard';
+    wrap.innerHTML = `
+      <div class="row-header">
+        <span class="tag">hazard / stop zone</span>
+        <button class="btn-remove" title="Remove">×</button>
+      </div>
+      <div class="input-row">
+        <div class="input-group">
+          <label>Zone length</label>
+          <div class="input-wrapper">
+            <input type="number" class="haz-len" value="${len}" step="0.1" min="0">
+            <span class="unit">m</span>
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Zone width</label>
+          <div class="input-wrapper">
+            <input type="number" class="haz-wid" value="${wid}" step="0.1" min="0">
+            <span class="unit">m</span>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    `;
+    wrap.querySelector('.btn-remove').addEventListener('click', () => {
+      wrap.remove();
+      if (hazardList.children.length === 0) {
+        hazardList.appendChild(createHazardRow());
+      }
+      calculate();
+    });
+    wrap.querySelectorAll('input').forEach(i => i.addEventListener('input', calculate));
+    return wrap;
+  }
+
+  // ---- Calculate all ----
+  function calculate(){
+    // Directional
+    let totalDirLength = 0;
+    let baseDir = 0;
+    directionalList.querySelectorAll('.dir-length').forEach(inp => {
+      const L = safeFloat(inp.value, 0);
+      totalDirLength += L;
+      baseDir += Math.ceil(L / DIR_TILE_LENGTH);
+    });
+
+    // Hazard
+    let totalHazardArea = 0;
+    let baseHazard = 0;
+    hazardList.querySelectorAll('.row-group').forEach(group => {
+      const L = safeFloat(group.querySelector('.haz-len').value, 0);
+      const W = safeFloat(group.querySelector('.haz-wid').value, 0);
+      const area = L * W;
+      totalHazardArea += area;
+      baseHazard += Math.ceil(area / HAZARD_TILE_AREA);
+    });
+
+    // Wastage
+    let wast = safeFloat(wastageInput.value, 10);
+    wast = Math.min(Math.max(wast, 0), 50);
+    const factor = 1 + wast/100;
+
+    const totalDir = Math.ceil(baseDir * factor);
+    const totalHazard = Math.ceil(baseHazard * factor);
+
+    dirResultEl.innerHTML = `${totalDir} <small>pcs</small>`;
+    hazardResultEl.innerHTML = `${totalHazard} <small>pcs</small>`;
+    dirBaseEl.textContent = `base: ${baseDir} · total length ${totalDirLength.toFixed(2)} m`;
+    hazardBaseEl.textContent = `base: ${baseHazard} · total area ${totalHazardArea.toFixed(2)} m²`;
+  }
+
+  // ---- Add / Remove ----
+  addDirectionalBtn.addEventListener('click', () => {
+    directionalList.appendChild(createDirectionalRow(5));
+    calculate();
+  });
+  addHazardBtn.addEventListener('click', () => {
+    hazardList.appendChild(createHazardRow());
+    calculate();
+  });
+
+  // ---- Reset ----
+  resetBtn.addEventListener('click', () => {
+    directionalList.innerHTML = '';
+    hazardList.innerHTML = '';
+    directionalList.appendChild(createDirectionalRow(10));
+    hazardList.appendChild(createHazardRow(1.2, 2.0));
+    wastageInput.value = '10';
+    calculate();
+  });
+
+  wastageInput.addEventListener('input', calculate);
+
+  // ---- Init ----
+  directionalList.appendChild(createDirectionalRow(10));
+  hazardList.appendChild(createHazardRow(1.2, 2.0));
   calculate();
 })();
 </script>
