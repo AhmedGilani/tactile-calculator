@@ -143,32 +143,36 @@
 
   // --- SVG Generators ---
   function dirRunSVG(lengthM, rows) {
-    const W = 500, H = 100, padX = 20;
+    const W = 520, H = 120, padX = 20;
     const usableW = W - padX * 2;
-    const rowGap = 5;
-    const stripH = Math.min(10, (65 - rowGap * (rows - 1)) / rows);
+    const rowGap = 6;
+    const stripH = Math.min(12, (76 - rowGap * (rows - 1)) / rows);
     const totalH = rows * stripH + (rows - 1) * rowGap;
-    const startY = (80 - totalH) / 2 + 5;
+    const startY = (96 - totalH) / 2 + 6;
+
     const stripsPerRow = Math.max(1, Math.ceil(lengthM / STRIP_LENGTH_M));
-    const drawN = Math.min(stripsPerRow, 36);
-    const segW = usableW / drawN;
-    const gap = Math.min(2, segW * 0.15);
+    const drawN = Math.min(stripsPerRow, 8);          // draw max 8 elongated strips per row
+    const gap = 6;
+    const segW = (usableW - gap * (drawN - 1)) / drawN;
+
     let strips = '';
     for (let r = 0; r < rows; r++) {
       const y = startY + r * (stripH + rowGap);
       for (let i = 0; i < drawN; i++) {
-        const x = padX + i * segW;
-        strips += `<rect x="${x + gap/2}" y="${y}" width="${segW - gap}" height="${stripH}" rx="${stripH/2}" fill="#c9d3da" stroke="#8fa3b0" stroke-width="0.6"/>`;
+        const x = padX + i * (segW + gap);
+        strips += `<rect x="${x}" y="${y}" width="${segW}" height="${stripH}" rx="${stripH/2}" fill="#cfd8df" stroke="#8fa3b0" stroke-width="0.8"/>`;
       }
     }
-    const bandH = totalH + 8;
-    const bandY = startY - 4;
+
+    const bandH = totalH + 10;
+    const bandY = startY - 5;
+
     return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
-      <rect x="${padX - 6}" y="${bandY}" width="${usableW + 12}" height="${bandH}" fill="#c8a84b" opacity="0.28" rx="4"/>
+      <rect x="${padX - 8}" y="${bandY}" width="${usableW + 16}" height="${bandH}" fill="#c8a84b" opacity="0.28" rx="5"/>
       ${strips}
-      <line x1="${padX}" y1="${H - 18}" x2="${W - padX}" y2="${H - 18}" stroke="#8fa3b0" stroke-width="1"/>
-      <text x="${W/2}" y="${H - 4}" text-anchor="middle" font-size="10" fill="#3b6f85">${lengthM.toFixed(1)} m · ${rows} row${rows>1?'s':''} · ${stripsPerRow} strip${stripsPerRow>1?'s':''}/row</text>
-      ${stripsPerRow > drawN ? `<text x="${W - padX}" y="12" text-anchor="end" font-size="9" fill="#8a5a4d">…${stripsPerRow} pcs total (shown ${drawN})</text>` : ''}
+      ${stripsPerRow > drawN ? `<text x="${W - padX}" y="${startY - 9}" text-anchor="end" font-size="9" fill="#8a5a4d">→ continues (${stripsPerRow} strips per row)</text>` : ''}
+      <line x1="${padX}" y1="${H - 20}" x2="${W - padX}" y2="${H - 20}" stroke="#8fa3b0" stroke-width="1"/>
+      <text x="${W/2}" y="${H - 5}" text-anchor="middle" font-size="10" fill="#3b6f85">${lengthM.toFixed(1)} m · ${rows} row${rows>1?'s':''} · ${stripsPerRow} strip${stripsPerRow>1?'s':''}/row · 280 × 35 mm strips</text>
     </svg>`;
   }
 
