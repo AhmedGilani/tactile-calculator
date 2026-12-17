@@ -28,7 +28,7 @@
   .input-wrapper input[type=number] { -moz-appearance:textfield; }
   .unit { position:absolute; right:.8rem; font-size:.78rem; color:#5d7f8f; background:#f0f7fc; padding:.15rem .5rem; border-radius:16px; pointer-events:none; }
   .preview-box { background:#f9fdff; border:1px dashed #b8d7e8; border-radius:12px; margin-top:.7rem; padding:.6rem; display:flex; flex-direction:column; align-items:center; gap:.3rem; }
-  .preview-box svg { width:100%; height:auto; max-height:170px; display:block; }
+  .preview-box svg { width:100%; height:auto; max-height:180px; display:block; }
   .preview-caption { font-size:.72rem; color:#3b6f85; font-weight:600; text-align:center; }
   .preview-caption b { color:#0b2b3c; }
   .wastage-row { display:flex; align-items:center; justify-content:space-between; background:#f2f9ff; padding:.9rem 1.2rem; border-radius:50px; margin:1.4rem 0 1.6rem; border:1px dashed #b8d7e8; flex-wrap:wrap; gap:.6rem; }
@@ -100,7 +100,7 @@
   <div class="note">
     <span>strip · 280 mm (L) × 35 mm (W)</span>
     <span>stud · Ø 35 mm</span>
-    <span>live preview per parameter</span>
+    <span>hazard grid · 5 × 20 studs</span>
     <span>wastage rounded up</span>
   </div>
 
@@ -135,7 +135,7 @@
 
   const DESCRIPTIONS = {
     area: "Area Based Calculator: studs fill the entire hazard zone area; directional strips are 1 row wide.",
-    uae: "Dubai Code Calculator: directional runs are 3 strips wide. Change-in-direction pads are square stud grids. Hazard areas are rectangular stud grids. Live previews below each parameter."
+    uae: "Dubai Code Calculator: directional runs are 3 strips wide. Change-in-direction pads are 10 × 10 square stud grids (100 studs). Hazard / warning areas are 5 × 20 rectangular stud grids (100 studs). Live previews below each parameter."
   };
 
   // --- SVG Generators ---
@@ -198,13 +198,13 @@
   }
 
   function rectGridSVG(widthStuds, lengthStuds, count) {
-    const W = 500, H = 150;
-    const wDraw = Math.min(Math.max(1, widthStuds), 16);
-    const lDraw = Math.min(Math.max(1, lengthStuds), 16);
-    const cell = Math.min((W - 48) / lDraw, 95 / wDraw);
+    const W = 520, H = 165;
+    const wDraw = Math.min(Math.max(1, widthStuds), 24);   // allow full 20+ length
+    const lDraw = Math.min(Math.max(1, lengthStuds), 30);
+    const cell = Math.min((W - 48) / lDraw, 100 / wDraw);
     const gridW = cell * lDraw, gridH = cell * wDraw;
     const ox = (W - gridW) / 2, oy = 14;
-    const r = Math.max(2, cell * 0.28);
+    const r = Math.max(1.8, cell * 0.28);
     let dots = '';
     for (let row = 0; row < wDraw; row++) {
       for (let col = 0; col < lDraw; col++) {
@@ -212,7 +212,7 @@
       }
     }
     const midY = oy + gridH / 2;
-    const bandH = Math.max(4, cell * 0.55);
+    const bandH = Math.max(3.5, cell * 0.55);
     const total = widthStuds * lengthStuds * count;
     return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
       <rect x="${ox}" y="${oy}" width="${gridW}" height="${gridH}" fill="#f9fdff" stroke="#cde2ef" stroke-width="1" rx="4"/>
@@ -307,10 +307,10 @@
               <div class="input-wrapper"><input type="number" id="uaeDirChangeWidth" value="10" step="1" min="1"><span class="unit">studs</span></div>
             </div><div></div>
           </div>
-          <div class="preview-box"><div id="prevDirChange"></div><div class="preview-caption">square grid · brass band through center</div></div>
+          <div class="preview-box"><div id="prevDirChange"></div><div class="preview-caption">square grid (10 × 10 = 100 studs) · brass band through center</div></div>
         </div>
 
-        <div class="section-title">⚠️ Hazard / warning areas (rectangular stud grid)</div>
+        <div class="section-title">⚠️ Hazard / warning areas (5 × 20 rectangular stud grid)</div>
         <div class="row-group">
           <div class="input-row">
             <div class="input-group">
@@ -319,16 +319,16 @@
             </div>
             <div class="input-group">
               <label>Width (studs)</label>
-              <div class="input-wrapper"><input type="number" id="uaeHazardWidth" value="10" step="1" min="1"><span class="unit">studs</span></div>
+              <div class="input-wrapper"><input type="number" id="uaeHazardWidth" value="5" step="1" min="1"><span class="unit">studs</span></div>
             </div><div></div>
           </div>
           <div class="input-row single">
             <div class="input-group">
               <label>Length (studs)</label>
-              <div class="input-wrapper"><input type="number" id="uaeHazardLength" value="10" step="1" min="1"><span class="unit">studs</span></div>
+              <div class="input-wrapper"><input type="number" id="uaeHazardLength" value="20" step="1" min="1"><span class="unit">studs</span></div>
             </div><div></div>
           </div>
-          <div class="preview-box"><div id="prevHazard"></div><div class="preview-caption">rectangular grid · brass band across center</div></div>
+          <div class="preview-box"><div id="prevHazard"></div><div class="preview-caption">rectangular grid (5 × 20 = 100 studs) · brass band along length</div></div>
         </div>`;
       brassRow.style.display = 'flex';
     }
@@ -362,8 +362,8 @@
       const dcCount = safeInt(document.getElementById('uaeDirChangeCount')?.value, 0);
       const dcWidth = Math.max(1, safeInt(document.getElementById('uaeDirChangeWidth')?.value, 10));
       const hCount = safeInt(document.getElementById('uaeHazardCount')?.value, 0);
-      const hWidth = Math.max(1, safeInt(document.getElementById('uaeHazardWidth')?.value, 10));
-      const hLength = Math.max(1, safeInt(document.getElementById('uaeHazardLength')?.value, 10));
+      const hWidth = Math.max(1, safeInt(document.getElementById('uaeHazardWidth')?.value, 5));
+      const hLength = Math.max(1, safeInt(document.getElementById('uaeHazardLength')?.value, 20));
 
       const stripsPerRow = Math.ceil(L / STRIP_LENGTH_M);
       baseStrips = stripsPerRow * rows;
@@ -410,8 +410,8 @@
       document.getElementById('uaeDirChangeCount').value = '2';
       document.getElementById('uaeDirChangeWidth').value = '10';
       document.getElementById('uaeHazardCount').value = '4';
-      document.getElementById('uaeHazardWidth').value = '10';
-      document.getElementById('uaeHazardLength').value = '10';
+      document.getElementById('uaeHazardWidth').value = '5';
+      document.getElementById('uaeHazardLength').value = '20';
     }
     wastageInput.value = '10';
     calculate();
