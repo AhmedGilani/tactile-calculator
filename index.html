@@ -33,7 +33,7 @@
 
   /* Preview panel */
   .preview-box { background:#f9fdff; border:1px dashed #b8d7e8; border-radius:12px; margin-top:.7rem; padding:.6rem; display:flex; flex-direction:column; align-items:center; gap:.35rem; }
-  .preview-box svg { width:100%; height:auto; max-height:180px; display:block; }
+  .preview-box svg { width:100%; height:auto; max-height:190px; display:block; }
   .preview-caption { font-size:.72rem; color:#3b6f85; font-weight:600; text-align:center; letter-spacing:.02em; }
   .preview-caption b { color:#0b2b3c; }
 
@@ -60,8 +60,6 @@
   .btn-reset { background:transparent; border:none; color:#2e7a97; font-weight:500; font-size:.9rem; padding:.5rem 1rem; border-radius:40px; cursor:pointer; }
   .btn-reset:hover { background:#d9eaf3; }
   .empty-msg { background:#fff7f5; border:1px dashed #f5d6ce; border-radius:14px; padding:1.2rem; text-align:center; color:#8a5a4d; font-size:.9rem; margin-bottom:1rem; }
-  .hint { font-size:.75rem; color:#3d6b4d; margin-top:.2rem; }
-  .hint-warn { font-size:.75rem; color:#8a5a4d; margin-top:.2rem; }
 
   @media (max-width:600px) {
     .input-row { grid-template-columns:1fr; }
@@ -165,18 +163,17 @@
   //  SVG DIAGRAM GENERATORS
   // ============================================================
 
-  // Directional run preview: rows of strips along a path
+  // 1. Directional run preview
   function dirRunSVG(lengthM, rows) {
-    const W = 520, H = 110, padX = 20, padY = 18;
+    const W = 520, H = 115, padX = 20, padY = 22;
     const usableW = W - padX * 2;
     const rowGap = 6;
     const stripH = Math.min(10, (H - padY * 2 - rowGap * (rows - 1)) / rows);
     const totalH = rows * stripH + (rows - 1) * rowGap;
-    const startY = (H - totalH) / 2;
+    const startY = (H - 20 - totalH) / 2;
     const stripsPerRow = Math.max(1, Math.ceil(lengthM / STRIP_LENGTH_M));
 
-    // For visual clarity, cap drawn strips per row at ~40
-    const drawN = Math.min(stripsPerRow, 40);
+    const drawN = Math.min(stripsPerRow, 36);
     const segW = usableW / drawN;
     const gap = Math.min(2, segW * 0.15);
 
@@ -189,27 +186,26 @@
       }
     }
 
-    // brass band behind strips
     const bandH = totalH + 8;
-    const bandY = (H - bandH) / 2;
+    const bandY = startY - 4;
 
     return `
       <svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
         <rect x="${padX - 6}" y="${bandY}" width="${usableW + 12}" height="${bandH}" fill="#c8a84b" opacity="0.28" rx="4"/>
         ${strips}
-        <line x1="${padX}" y1="${H - 12}" x2="${W - padX}" y2="${H - 12}" stroke="#8fa3b0" stroke-width="1"/>
-        <text x="${W/2}" y="${H - 3}" text-anchor="middle" font-size="10" fill="#3b6f85" font-family="system-ui">${lengthM.toFixed(1)} m · ${rows} row${rows>1?'s':''} · ${stripsPerRow} strip${stripsPerRow>1?'s':''}/row</text>
-        ${stripsPerRow > drawN ? `<text x="${W - padX}" y="12" text-anchor="end" font-size="9" fill="#8a5a4d" font-family="system-ui">…${stripsPerRow} pcs total (shown ${drawN})</text>` : ''}
+        <line x1="${padX}" y1="${H - 18}" x2="${W - padX}" y2="${H - 18}" stroke="#8fa3b0" stroke-width="1"/>
+        <text x="${W/2}" y="${H - 4}" text-anchor="middle" font-size="10" fill="#3b6f85" font-family="system-ui">${lengthM.toFixed(1)} m · ${rows} row${rows>1?'s':''} · ${stripsPerRow} strip${stripsPerRow>1?'s':''}/row</text>
+        ${stripsPerRow > drawN ? `<text x="${W - padX}" y="13" text-anchor="end" font-size="9" fill="#8a5a4d" font-family="system-ui">…${stripsPerRow} pcs total (shown ${drawN})</text>` : ''}
       </svg>
     `;
   }
 
-  // Square grid stud preview (direction change)
+  // 2. Square grid stud preview (Direction Change)
   function squareGridSVG(widthStuds, count) {
-    const W = 520, H = 160;
-    const n = Math.min(Math.max(1, widthStuds), 16); // draw cap 16×16 for legibility
+    const W = 520, H = 165;
+    const n = Math.min(Math.max(1, widthStuds), 16);
     const pad = 24;
-    const cell = Math.min((W - pad*2) / n, (H - 30 - pad) / n);
+    const cell = Math.min((W - pad*2) / n, (H - 34 - pad) / n);
     const gridW = cell * n, gridH = cell * n;
     const ox = (W - gridW) / 2, oy = 14;
     const r = Math.max(2, cell * 0.28);
@@ -222,7 +218,6 @@
         dots += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#d9e2e8" stroke="#8fa3b0" stroke-width="0.5"/>`;
       }
     }
-    // brass centerline (vertical through middle)
     const midX = ox + gridW / 2;
     const bandW = Math.max(4, cell * 0.55);
     const totalStuds = widthStuds * widthStuds * count;
@@ -237,15 +232,14 @@
     `;
   }
 
-  // Rectangular grid stud preview (hazard)
+  // 3. Rectangular grid stud preview (Hazard / Warning)
   function rectGridSVG(widthStuds, lengthStuds, count) {
-    const W = 520, H = 160;
+    const W = 520, H = 165;
     const maxW = 16, maxL = 16;
     const wDraw = Math.min(Math.max(1, widthStuds), maxW);
     const lDraw = Math.min(Math.max(1, lengthStuds), maxL);
     const pad = 24;
-    const availW = W - pad*2, availH = H - 34;
-    // cell size to fit both dims
+    const availW = W - pad*2, availH = H - 36;
     const cell = Math.min(availW / lDraw, availH / wDraw);
     const gridW = cell * lDraw, gridH = cell * wDraw;
     const ox = (W - gridW) / 2, oy = 14;
@@ -259,7 +253,6 @@
         dots += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#d9e2e8" stroke="#8fa3b0" stroke-width="0.5"/>`;
       }
     }
-    // brass band horizontal through middle
     const midY = oy + gridH / 2;
     const bandH = Math.max(4, cell * 0.55);
     const totalStuds = widthStuds * lengthStuds * count;
@@ -275,24 +268,22 @@
     `;
   }
 
-  // Area-zone preview (Profile 1)
+  // 4. Area-zone preview (Profile 1)
   function areaZoneSVG(lenM, widM) {
-    const W = 520, H = 140;
+    const W = 520, H = 145;
     const pad = 26;
     const area = lenM * widM;
     const totalStuds = Math.ceil(area / STUD_AREA_M2);
-    // Draw proportional rectangle
     const maxW = W - pad*2, maxH = H - 36;
     const ratio = lenM / Math.max(widM, 0.01);
     let rw, rh;
     if (ratio >= 1) { rw = maxW; rh = Math.min(maxH, maxW / ratio); }
     else { rh = maxH; rw = Math.min(maxW, maxH * ratio); }
-    rw = Math.max(rw, 20); rh = Math.max(rh, 20);
+    rw = Math.max(rw, 24); rh = Math.max(rh, 24);
     const ox = (W - rw)/2, oy = 14;
 
-    // Draw grid of tiny dots proportional to stud count (capped)
-    const cols = Math.min(20, Math.max(3, Math.round(Math.sqrt(totalStuds * (lenM/widM || 1)))));
-    const rows = Math.min(20, Math.max(3, Math.round(Math.sqrt(totalStuds / (lenM/widM || 1)))));
+    const cols = Math.min(20, Math.max(3, Math.round(Math.sqrt(Math.max(1, totalStuds) * (ratio || 1)))));
+    const rows = Math.min(20, Math.max(3, Math.round(Math.sqrt(Math.max(1, totalStuds) / (ratio || 1)))));
     const cellW = rw / cols, cellH = rh / rows;
     let dots = '';
     for (let y=0;y<rows;y++) for (let x=0;x<cols;x++) {
@@ -325,7 +316,7 @@
           </div>
           <div class="preview-box">
             <div id="prevAreaDir"></div>
-            <div class="preview-caption">1 row wide · strip length 280 mm</div>
+            <div class="preview-caption">1 row wide · strip length <b>280 mm</b></div>
           </div>
         </div>
         <div class="section-title">⚠️ Hazard / stop zone (full area filled)</div>
@@ -342,7 +333,7 @@
           </div>
           <div class="preview-box">
             <div id="prevAreaHaz"></div>
-            <div class="preview-caption">studs fill entire area · Ø 35 mm</div>
+            <div class="preview-caption">studs fill entire area · <b>Ø 35 mm</b></div>
           </div>
         </div>
       `;
@@ -464,7 +455,6 @@
       stripSub = `base: ${baseStrips} · length ${L.toFixed(2)} m`;
       studSub = `base: ${baseStuds} · area ${(hL*hW).toFixed(2)} m²`;
 
-      // Update previews
       const prevDir = document.getElementById('prevAreaDir');
       const prevHaz = document.getElementById('prevAreaHaz');
       if (prevDir) prevDir.innerHTML = dirRunSVG(L, 1);
@@ -491,4 +481,13 @@
       stripSub = `base: ${baseStrips} · ${rows} row(s) × ${stripsPerRow} pcs`;
       studSub = `base: ${baseStuds} · dir.change ${dirChangeCount}×(${dirChangeWidth}×${dirChangeWidth}) + hazard ${hazardCount}×(${hazardWidth}×${hazardLength})`;
 
-      // Update previews
+      const prevDir = document.getElementById('prevDirRun');
+      const prevDC = document.getElementById('prevDirChange');
+      const prevHaz = document.getElementById('prevHazard');
+      if (prevDir) prevDir.innerHTML = dirRunSVG(L, rows);
+      if (prevDC) prevDC.innerHTML = squareGridSVG(dirChangeWidth, dirChangeCount);
+      if (prevHaz) prevHaz.innerHTML = rectGridSVG(hazardWidth, hazardLength, hazardCount);
+    }
+
+    else {
+      baseStrips = safeInt(document.getElementById
