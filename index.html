@@ -42,9 +42,6 @@
   .result-item .value { font-size:2rem; font-weight:700; color:#0b2b3c; line-height:1.1; }
   .result-item .value small { font-size:.8rem; font-weight:500; color:#2e7a97; }
   .result-item .sub { font-size:.75rem; color:#3b6f85; }
-  .extra-result { grid-column:1 / -1; border-top:1px solid #cde2ef; padding-top:.9rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem; }
-  .extra-result .label { font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:#2a6177; font-weight:700; }
-  .extra-result .val { font-weight:700; color:#0b2b3c; font-size:1.1rem; }
   .note { font-size:.75rem; color:#476e80; margin-top:1.2rem; text-align:center; border-top:1px solid #d3e5f0; padding-top:1.1rem; display:flex; justify-content:center; gap:.6rem; flex-wrap:wrap; }
   .note span { background:#eaf3f9; padding:.25rem .9rem; border-radius:40px; font-weight:500; }
   .flex-row { display:flex; justify-content:space-between; margin-top:.6rem; align-items:center; }
@@ -91,16 +88,13 @@
       <div class="value" id="hazardResult">0 <small>pcs</small></div>
       <span class="sub" id="hazardBase">base: 0</span>
     </div>
-    <div class="extra-result" id="brassRow" style="display:none;">
-      <span class="label">🟨 Brass guide band (length)</span>
-      <span class="val" id="brassResult">0 m</span>
-    </div>
   </div>
 
   <div class="note">
     <span>strip · 280 mm (L) × 35 mm (W)</span>
     <span>stud · Ø 35 mm</span>
-    <span>hazard grid · 5 × 20 studs</span>
+    <span>dir change · 10 × 10 studs</span>
+    <span>hazard · 5 × 20 studs</span>
     <span>wastage rounded up</span>
   </div>
 
@@ -119,8 +113,6 @@
   const hazardResultEl = document.getElementById('hazardResult');
   const dirBaseEl = document.getElementById('dirBase');
   const hazardBaseEl = document.getElementById('hazardBase');
-  const brassRow = document.getElementById('brassRow');
-  const brassResultEl = document.getElementById('brassResult');
   const resetBtn = document.getElementById('resetBtn');
 
   const STRIP_LENGTH_M = 0.280;
@@ -161,11 +153,7 @@
       }
     }
 
-    const bandH = totalH + 10;
-    const bandY = startY - 5;
-
     return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
-      <rect x="${padX - 8}" y="${bandY}" width="${usableW + 16}" height="${bandH}" fill="#c8a84b" opacity="0.28" rx="5"/>
       ${strips}
       ${stripsPerRow > drawN ? `<text x="${W - padX}" y="${startY - 9}" text-anchor="end" font-size="9" fill="#8a5a4d">→ continues (${stripsPerRow} strips per row)</text>` : ''}
       <line x1="${padX}" y1="${H - 20}" x2="${W - padX}" y2="${H - 20}" stroke="#8fa3b0" stroke-width="1"/>
@@ -186,12 +174,9 @@
         dots += `<circle cx="${ox + x*cell + cell/2}" cy="${oy + y*cell + cell/2}" r="${r}" fill="#d9e2e8" stroke="#8fa3b0" stroke-width="0.5"/>`;
       }
     }
-    const midX = ox + gridW / 2;
-    const bandW = Math.max(4, cell * 0.55);
     const total = widthStuds * widthStuds * count;
     return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
       <rect x="${ox}" y="${oy}" width="${gridW}" height="${gridH}" fill="#f9fdff" stroke="#cde2ef" stroke-width="1" rx="4"/>
-      <rect x="${midX - bandW/2}" y="${oy}" width="${bandW}" height="${gridH}" fill="#c8a84b" opacity="0.35"/>
       ${dots}
       <text x="${W/2}" y="${H - 4}" text-anchor="middle" font-size="10" fill="#3b6f85">square grid · ${widthStuds} × ${widthStuds} = ${widthStuds*widthStuds} studs/pad · ${count} pad${count!==1?'s':''} → ${total} studs</text>
     </svg>`;
@@ -199,7 +184,7 @@
 
   function rectGridSVG(widthStuds, lengthStuds, count) {
     const W = 520, H = 165;
-    const wDraw = Math.min(Math.max(1, widthStuds), 24);   // allow full 20+ length
+    const wDraw = Math.min(Math.max(1, widthStuds), 24);
     const lDraw = Math.min(Math.max(1, lengthStuds), 30);
     const cell = Math.min((W - 48) / lDraw, 100 / wDraw);
     const gridW = cell * lDraw, gridH = cell * wDraw;
@@ -211,12 +196,9 @@
         dots += `<circle cx="${ox + col*cell + cell/2}" cy="${oy + row*cell + cell/2}" r="${r}" fill="#d9e2e8" stroke="#8fa3b0" stroke-width="0.5"/>`;
       }
     }
-    const midY = oy + gridH / 2;
-    const bandH = Math.max(3.5, cell * 0.55);
     const total = widthStuds * lengthStuds * count;
     return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
       <rect x="${ox}" y="${oy}" width="${gridW}" height="${gridH}" fill="#f9fdff" stroke="#cde2ef" stroke-width="1" rx="4"/>
-      <rect x="${ox}" y="${midY - bandH/2}" width="${gridW}" height="${bandH}" fill="#c8a84b" opacity="0.35"/>
       ${dots}
       <text x="${W/2}" y="${H - 4}" text-anchor="middle" font-size="10" fill="#3b6f85">${widthStuds} × ${lengthStuds} = ${widthStuds*lengthStuds} studs/area · ${count} area${count!==1?'s':''} → ${total} studs</text>
     </svg>`;
@@ -277,7 +259,6 @@
           </div>
           <div class="preview-box"><div id="prevAreaHaz"></div><div class="preview-caption">studs fill entire area · <b>Ø 35 mm</b></div></div>
         </div>`;
-      brassRow.style.display = 'none';
     } else if (profile === 'uae') {
       dynamicInputs.innerHTML = `
         <div class="section-title">🧭 Directional strip runs (3 strips wide)</div>
@@ -292,7 +273,7 @@
               <div class="input-wrapper"><input type="number" id="uaeDirRows" value="3" step="1" min="1"><span class="unit">rows</span></div>
             </div><div></div>
           </div>
-          <div class="preview-box"><div id="prevDirRun"></div><div class="preview-caption">parallel strips along brass guide band · <b>280 mm</b> each</div></div>
+          <div class="preview-box"><div id="prevDirRun"></div><div class="preview-caption">parallel strips along path · <b>280 mm</b> each</div></div>
         </div>
 
         <div class="section-title">↩️ Change in direction pads (square stud grid)</div>
@@ -307,7 +288,7 @@
               <div class="input-wrapper"><input type="number" id="uaeDirChangeWidth" value="10" step="1" min="1"><span class="unit">studs</span></div>
             </div><div></div>
           </div>
-          <div class="preview-box"><div id="prevDirChange"></div><div class="preview-caption">square grid (10 × 10 = 100 studs) · brass band through center</div></div>
+          <div class="preview-box"><div id="prevDirChange"></div><div class="preview-caption">square grid (10 × 10 = 100 studs)</div></div>
         </div>
 
         <div class="section-title">⚠️ Hazard / warning areas (5 × 20 rectangular stud grid)</div>
@@ -328,9 +309,8 @@
               <div class="input-wrapper"><input type="number" id="uaeHazardLength" value="20" step="1" min="1"><span class="unit">studs</span></div>
             </div><div></div>
           </div>
-          <div class="preview-box"><div id="prevHazard"></div><div class="preview-caption">rectangular grid (5 × 20 = 100 studs) · brass band along length</div></div>
+          <div class="preview-box"><div id="prevHazard"></div><div class="preview-caption">rectangular grid (5 × 20 = 100 studs)</div></div>
         </div>`;
-      brassRow.style.display = 'flex';
     }
 
     profileDesc.textContent = DESCRIPTIONS[profile];
@@ -341,7 +321,7 @@
   // --- Calculate ---
   function calculate(){
     const profile = state.profile;
-    let baseStrips = 0, baseStuds = 0, brassLength = 0;
+    let baseStrips = 0, baseStuds = 0;
     let stripSub = 'base: 0', studSub = 'base: 0';
 
     if (profile === 'area') {
@@ -368,7 +348,6 @@
       const stripsPerRow = Math.ceil(L / STRIP_LENGTH_M);
       baseStrips = stripsPerRow * rows;
       baseStuds = (dcCount * dcWidth * dcWidth) + (hCount * hWidth * hLength);
-      brassLength = L + ((dcCount + hCount) * 1.0);
 
       stripSub = `base: ${baseStrips} · ${rows} row(s) × ${stripsPerRow} pcs`;
       studSub = `base: ${baseStuds} · dir.change ${dcCount}×(${dcWidth}×${dcWidth}) + hazard ${hCount}×(${hWidth}×${hLength})`;
@@ -389,13 +368,6 @@
     hazardResultEl.innerHTML = `${Math.ceil(baseStuds * factor)} <small>pcs</small>`;
     dirBaseEl.textContent = stripSub;
     hazardBaseEl.textContent = studSub;
-
-    if (profile === 'uae') {
-      brassRow.style.display = 'flex';
-      brassResultEl.textContent = `${brassLength.toFixed(2)} m`;
-    } else {
-      brassRow.style.display = 'none';
-    }
   }
 
   function resetCurrent(){
