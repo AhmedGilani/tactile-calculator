@@ -19,8 +19,6 @@
 
   .section-title { font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; color:#2e7a97; font-weight:700; margin:1.4rem 0 .7rem; display:flex; align-items:center; gap:.4rem; }
   .row-group { background:#fafdff; border:1px solid #e1eef5; border-radius:16px; padding:1rem 1rem .6rem; margin-bottom:1rem; }
-  .row-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:.7rem; }
-  .row-header .tag { font-size:.75rem; font-weight:600; color:#2e7a97; background:#eaf3f9; padding:.2rem .7rem; border-radius:20px; }
   .input-row { display:grid; grid-template-columns:1fr 1fr auto; gap:.7rem; align-items:end; margin-bottom:.7rem; }
   .input-row.single { grid-template-columns:1fr auto; }
   .input-group { display:flex; flex-direction:column; gap:.3rem; }
@@ -53,6 +51,8 @@
   .btn-reset { background:transparent; border:none; color:#2e7a97; font-weight:500; font-size:.9rem; padding:.5rem 1rem; border-radius:40px; cursor:pointer; }
   .btn-reset:hover { background:#d9eaf3; }
   .empty-msg { background:#fff7f5; border:1px dashed #f5d6ce; border-radius:14px; padding:1.2rem; text-align:center; color:#8a5a4d; font-size:.9rem; margin-bottom:1rem; }
+  .hint { font-size:.75rem; color:#3d6b4d; margin-top:.2rem; }
+  .hint-warn { font-size:.75rem; color:#8a5a4d; margin-top:.2rem; }
   @media (max-width:600px) {
     .input-row { grid-template-columns:1fr; }
     .results { grid-template-columns:1fr; }
@@ -112,8 +112,8 @@
   <div class="note">
     <span>strip · 280 mm (L) × 35 mm (W)</span>
     <span>stud · Ø 35 mm</span>
-    <span>change dir = 100 studs (square)</span>
-    <span>hazard = 100 studs (rect.)</span>
+    <span>grid width in studs adjustable</span>
+    <span>wastage rounded up</span>
   </div>
 
   <div class="flex-row">
@@ -135,22 +135,21 @@
   const brassResultEl = document.getElementById('brassResult');
   const resetBtn = document.getElementById('resetBtn');
 
-  // ---- Constants ----
-  const STRIP_LENGTH_M = 0.280;                                    // 280 mm per strip
-  const STUD_DIAMETER_M = 0.035;                                   // 35 mm diameter
-  const STUD_AREA_M2 = Math.PI * Math.pow(STUD_DIAMETER_M / 2, 2); // 0.000962 m²
-  const STUDS_PER_DIR_CHANGE = 100;                                // fixed 100 studs (square layout)
-  const STUDS_PER_HAZARD = 100;                                    // fixed 100 studs (rectangular layout)
-  const BRASS_WIDTH_M = 0.110;                                     // ~110 mm guide band
-  const DEFAULT_DIR_ROWS = 3;                                      // 3 strips wide
+  const STRIP_LENGTH_M = 0.280;
+  const STUD_DIAMETER_M = 0.035;
+  const STUD_AREA_M2 = Math.PI * Math.pow(STUD_DIAMETER_M / 2, 2);
+  const STUDS_PER_DIR_CHANGE = 100;
+  const STUDS_PER_HAZARD = 100;
+  const DEFAULT_DIR_ROWS = 3;
 
   let state = {};
 
   function safeFloat(v, def=0){ const n = parseFloat(v); return isNaN(n)||n<0 ? def : n; }
+  function safeInt(v, def=0){ const n = parseInt(v, 10); return isNaN(n)||n<0 ? def : n; }
 
   const DESCRIPTIONS = {
     area: "Profile 1 — Area-Based: studs fill the entire hazard zone area; directional strips are 1 row wide. Quick estimate, often over-counts studs.",
-    uae: "Profile 2 — UAE Site Standard: directional runs are 3 strips wide. Each change-in-direction pad = 100 studs (square layout). Each hazard/warning area = 100 studs (rectangular layout). Brass guide band length included.",
+    uae: "Profile 2 — UAE Site Standard: directional runs are 3 strips wide. Change-in-direction pads default to 100 studs (square, e.g. 10×10). Hazard areas default to 100 studs (rectangular, e.g. 5×20). Stud grid width and length are adjustable.",
     custom: "Profile 3 — Custom / Empty: blank layout. Enter your own stud and strip quantities manually."
   };
 
@@ -204,33 +203,48 @@
           </div>
         </div>
 
-        <div class="section-title">↩️ Change in direction pads (100 studs · square)</div>
+        <div class="section-title">↩️ Change in direction pads (square stud grid)</div>
         <div class="row-group">
-          <div class="input-row single">
+          <div class="input-row">
             <div class="input-group">
-              <label>Number of direction-change pads</label>
+              <label>Number of pads</label>
               <div class="input-wrapper"><input type="number" id="uaeDirChangeCount" value="2" step="1" min="0"><span class="unit">pads</span></div>
+            </div>
+            <div class="input-group">
+              <label>Width (studs per side)</label>
+              <div class="input-wrapper"><input type="number" id="uaeDirChangeWidth" value="10" step="1" min="1"><span class="unit">studs</span></div>
             </div><div></div>
           </div>
-          <div style="font-size:.75rem;color:#3d6b4d;margin-top:.2rem;">Each pad = 100 studs in a 10 × 10 square layout</div>
+          <div class="hint">Each pad = width × width studs (e.g. 10×10 = 100 studs)</div>
         </div>
 
-        <div class="section-title">⚠️ Hazard / warning areas (100 studs · rectangular)</div>
+        <div class="section-title">⚠️ Hazard / warning areas (rectangular stud grid)</div>
         <div class="row-group">
+          <div class="input-row">
+            <div class="input-group">
+              <label>Number of areas</label>
+              <div class="input-wrapper"><input type="number" id="uaeHazardCount" value="4" step="1" min="0"><span class="unit">areas</span></div>
+            </div>
+            <div class="input-group">
+              <label>Width (studs)</label>
+              <div class="input-wrapper"><input type="number" id="uaeHazardWidth" value="10" step="1" min="1"><span class="unit">studs</span></div>
+            </div>
+            <div></div>
+          </div>
           <div class="input-row single">
             <div class="input-group">
-              <label>Number of hazard / warning areas</label>
-              <div class="input-wrapper"><input type="number" id="uaeHazardCount" value="4" step="1" min="0"><span class="unit">areas</span></div>
+              <label>Length (studs)</label>
+              <div class="input-wrapper"><input type="number" id="uaeHazardLength" value="10" step="1" min="1"><span class="unit">studs</span></div>
             </div><div></div>
           </div>
-          <div style="font-size:.75rem;color:#8a5a4d;margin-top:.2rem;">Each area = 100 studs in a rectangular layout</div>
+          <div class="hint-warn">Each area = width × length studs (e.g. 10×10 = 100 or 5×20 = 100)</div>
         </div>
       `;
       document.querySelectorAll('#dynamicInputs input').forEach(i => i.addEventListener('input', calculate));
       brassRow.style.display = 'flex';
     }
 
-    else { // custom
+    else {
       dynamicInputs.innerHTML = `
         <div class="empty-msg">✏️ Custom / Empty layout — enter your own piece counts below.</div>
         <div class="section-title">🧭 Directional strips (manual)</div>
@@ -280,33 +294,36 @@
 
     else if (profile === 'uae') {
       const L = safeFloat(document.getElementById('uaeDirLen')?.value, 0);
-      const rows = Math.max(1, Math.round(safeFloat(document.getElementById('uaeDirRows')?.value, DEFAULT_DIR_ROWS)));
-      const dirChangeCount = Math.max(0, Math.round(safeFloat(document.getElementById('uaeDirChangeCount')?.value, 0)));
-      const hazardCount = Math.max(0, Math.round(safeFloat(document.getElementById('uaeHazardCount')?.value, 0)));
+      const rows = Math.max(1, safeInt(document.getElementById('uaeDirRows')?.value, DEFAULT_DIR_ROWS));
 
-      // Strips: length per row × rows wide
+      const dirChangeCount = safeInt(document.getElementById('uaeDirChangeCount')?.value, 0);
+      const dirChangeWidth = Math.max(1, safeInt(document.getElementById('uaeDirChangeWidth')?.value, 10));
+      const dirChangeStuds = dirChangeCount * dirChangeWidth * dirChangeWidth;
+
+      const hazardCount = safeInt(document.getElementById('uaeHazardCount')?.value, 0);
+      const hazardWidth = Math.max(1, safeInt(document.getElementById('uaeHazardWidth')?.value, 10));
+      const hazardLength = Math.max(1, safeInt(document.getElementById('uaeHazardLength')?.value, 10));
+      const hazardStuds = hazardCount * hazardWidth * hazardLength;
+
       const stripsPerRow = Math.ceil(L / STRIP_LENGTH_M);
       baseStrips = stripsPerRow * rows;
 
-      // Studs: fixed 100 per direction change + fixed 100 per hazard area
-      baseStuds = (dirChangeCount * STUDS_PER_DIR_CHANGE) + (hazardCount * STUDS_PER_HAZARD);
+      baseStuds = dirChangeStuds + hazardStuds;
 
-      // Brass band length: run + pad centerlines (approx 1.0 m per pad)
       brassLength = L + ((dirChangeCount + hazardCount) * 1.0);
 
       stripSub = `base: ${baseStrips} · ${rows} row(s) × ${stripsPerRow} pcs`;
-      studSub = `base: ${baseStuds} · (${dirChangeCount}×100 dir. change) + (${hazardCount}×100 hazard)`;
+      studSub = `base: ${baseStuds} · dir.change ${dirChangeCount}×(${dirChangeWidth}×${dirChangeWidth}) + hazard ${hazardCount}×(${hazardWidth}×${hazardLength})`;
     }
 
-    else { // custom
-      baseStrips = Math.max(0, Math.round(safeFloat(document.getElementById('customStrips')?.value, 0)));
-      baseStuds = Math.max(0, Math.round(safeFloat(document.getElementById('customStuds')?.value, 0)));
+    else {
+      baseStrips = safeInt(document.getElementById('customStrips')?.value, 0);
+      baseStuds = safeInt(document.getElementById('customStuds')?.value, 0);
       stripSub = `base: ${baseStrips} (manual)`;
       studSub = `base: ${baseStuds} (manual)`;
       brassLength = 0;
     }
 
-    // Wastage
     let wast = safeFloat(wastageInput.value, 10);
     wast = Math.min(Math.max(wast, 0), 50);
     const factor = 1 + wast / 100;
@@ -338,7 +355,10 @@
       document.getElementById('uaeDirLen').value = '10';
       document.getElementById('uaeDirRows').value = '3';
       document.getElementById('uaeDirChangeCount').value = '2';
+      document.getElementById('uaeDirChangeWidth').value = '10';
       document.getElementById('uaeHazardCount').value = '4';
+      document.getElementById('uaeHazardWidth').value = '10';
+      document.getElementById('uaeHazardLength').value = '10';
     } else {
       document.getElementById('customStrips').value = '0';
       document.getElementById('customStuds').value = '0';
