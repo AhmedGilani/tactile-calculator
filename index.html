@@ -10,13 +10,10 @@
   .card { background:#fff; max-width:920px; width:100%; border-radius:2rem; box-shadow:0 15px 35px rgba(0,20,30,0.08); padding:2rem 2rem 2.2rem; }
   h1 { font-size:1.8rem; font-weight:600; color:#0b2b3c; display:flex; align-items:center; gap:.5rem; margin-bottom:.3rem; }
   .subhead { font-size:.9rem; color:#3a5f6f; border-left:4px solid #2e9cc9; padding:.6rem 1rem; margin-bottom:1.6rem; background:#f0f7fc; border-radius:0 12px 12px 0; line-height:1.4; }
-
   .profile-box { background:#f2f9ff; border:2px solid #cde2ef; border-radius:16px; padding:1rem 1.2rem; margin-bottom:1.4rem; }
   .profile-box label { display:block; font-weight:700; color:#0e4055; font-size:.85rem; margin-bottom:.4rem; text-transform:uppercase; letter-spacing:.05em; }
   .profile-box select { width:100%; padding:.75rem 1rem; font-size:1rem; border:2px solid #b8d7e8; border-radius:12px; background:#fff; font-weight:600; color:#0b2b3c; outline:none; cursor:pointer; }
-  .profile-box select:focus { border-color:#2e9cc9; box-shadow:0 0 0 3px rgba(46,156,201,.15); }
   .profile-desc { font-size:.8rem; color:#3b6f85; margin-top:.6rem; line-height:1.45; }
-
   .section-title { font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; color:#2e7a97; font-weight:700; margin:1.4rem 0 .7rem; display:flex; align-items:center; gap:.4rem; }
   .row-group { background:#fafdff; border:1px solid #e1eef5; border-radius:16px; padding:1rem 1rem .8rem; margin-bottom:1rem; }
   .input-row { display:grid; grid-template-columns:1fr 1fr auto; gap:.7rem; align-items:end; margin-bottom:.7rem; }
@@ -24,26 +21,21 @@
   .input-group { display:flex; flex-direction:column; gap:.3rem; }
   label { font-weight:500; color:#1e4e63; font-size:.8rem; }
   .input-wrapper { position:relative; display:flex; align-items:center; }
-  .input-wrapper input { width:100%; padding:.75rem .9rem; font-size:1rem; border:2px solid #d9e6ed; border-radius:12px; background:#fff; transition:.15s; outline:none; font-weight:500; color:#0a2a38; }
+  .input-wrapper input { width:100%; padding:.75rem .9rem; font-size:1rem; border:2px solid #d9e6ed; border-radius:12px; background:#fff; outline:none; font-weight:500; color:#0a2a38; }
   .input-wrapper input:focus { border-color:#2e9cc9; box-shadow:0 0 0 3px rgba(46,156,201,.15); }
   .input-wrapper input[type=number]::-webkit-outer-spin-button,
   .input-wrapper input[type=number]::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
   .input-wrapper input[type=number] { -moz-appearance:textfield; }
   .unit { position:absolute; right:.8rem; font-size:.78rem; color:#5d7f8f; background:#f0f7fc; padding:.15rem .5rem; border-radius:16px; pointer-events:none; }
-
-  /* Preview panel */
-  .preview-box { background:#f9fdff; border:1px dashed #b8d7e8; border-radius:12px; margin-top:.7rem; padding:.6rem; display:flex; flex-direction:column; align-items:center; gap:.35rem; }
-  .preview-box svg { width:100%; height:auto; max-height:190px; display:block; }
-  .preview-caption { font-size:.72rem; color:#3b6f85; font-weight:600; text-align:center; letter-spacing:.02em; }
+  .preview-box { background:#f9fdff; border:1px dashed #b8d7e8; border-radius:12px; margin-top:.7rem; padding:.6rem; display:flex; flex-direction:column; align-items:center; gap:.3rem; }
+  .preview-box svg { width:100%; height:auto; max-height:170px; display:block; }
+  .preview-caption { font-size:.72rem; color:#3b6f85; font-weight:600; text-align:center; }
   .preview-caption b { color:#0b2b3c; }
-
   .wastage-row { display:flex; align-items:center; justify-content:space-between; background:#f2f9ff; padding:.9rem 1.2rem; border-radius:50px; margin:1.4rem 0 1.6rem; border:1px dashed #b8d7e8; flex-wrap:wrap; gap:.6rem; }
   .wastage-label { display:flex; align-items:center; gap:.5rem; font-weight:500; color:#0e4055; }
   .wastage-badge { background:#e3f0f8; padding:.15rem .7rem; border-radius:30px; font-size:.75rem; color:#1b6988; font-weight:600; }
   .wastage-control { display:flex; align-items:center; gap:.6rem; }
   .wastage-control input { width:85px; text-align:center; padding:.5rem; font-size:1rem; border:2px solid #cbe0ec; border-radius:40px; font-weight:600; color:#0a2a38; background:#fff; outline:none; }
-  .wastage-control input:focus { border-color:#2e9cc9; }
-
   .results { background:#e5f3fa; border-radius:24px; padding:1.4rem; margin-top:.5rem; display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; border:1px solid #cde2ef; }
   .result-item { display:flex; flex-direction:column; gap:.2rem; }
   .result-item .label { font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:#2a6177; font-weight:700; }
@@ -53,19 +45,13 @@
   .extra-result { grid-column:1 / -1; border-top:1px solid #cde2ef; padding-top:.9rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem; }
   .extra-result .label { font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:#2a6177; font-weight:700; }
   .extra-result .val { font-weight:700; color:#0b2b3c; font-size:1.1rem; }
-
   .note { font-size:.75rem; color:#476e80; margin-top:1.2rem; text-align:center; border-top:1px solid #d3e5f0; padding-top:1.1rem; display:flex; justify-content:center; gap:.6rem; flex-wrap:wrap; }
   .note span { background:#eaf3f9; padding:.25rem .9rem; border-radius:40px; font-weight:500; }
   .flex-row { display:flex; justify-content:space-between; margin-top:.6rem; align-items:center; }
   .btn-reset { background:transparent; border:none; color:#2e7a97; font-weight:500; font-size:.9rem; padding:.5rem 1rem; border-radius:40px; cursor:pointer; }
   .btn-reset:hover { background:#d9eaf3; }
   .empty-msg { background:#fff7f5; border:1px dashed #f5d6ce; border-radius:14px; padding:1.2rem; text-align:center; color:#8a5a4d; font-size:.9rem; margin-bottom:1rem; }
-
-  @media (max-width:600px) {
-    .input-row { grid-template-columns:1fr; }
-    .results { grid-template-columns:1fr; }
-    .result-item .value { font-size:1.7rem; }
-  }
+  @media (max-width:600px) { .input-row { grid-template-columns:1fr; } .results { grid-template-columns:1fr; } .result-item .value { font-size:1.7rem; } }
 </style>
 </head>
 <body>
@@ -73,7 +59,6 @@
   <h1>🧱 Tactile calculator</h1>
   <div class="subhead">Dubai code · choose layout profile · live preview diagrams · counts individual studs &amp; strips · wastage applied per project</div>
 
-  <!-- PROFILE SELECTOR -->
   <div class="profile-box">
     <label for="layoutProfile">Layout profile</label>
     <select id="layoutProfile">
@@ -84,10 +69,8 @@
     <div class="profile-desc" id="profileDesc"></div>
   </div>
 
-  <!-- DYNAMIC INPUTS -->
   <div id="dynamicInputs"></div>
 
-  <!-- WASTAGE -->
   <div class="wastage-row">
     <div class="wastage-label">
       <span>⚠️ Wastage allowance</span>
@@ -99,7 +82,6 @@
     </div>
   </div>
 
-  <!-- RESULTS -->
   <div class="results">
     <div class="result-item">
       <span class="label">🧭 Directional strips</span>
@@ -148,35 +130,29 @@
   const STUD_AREA_M2 = Math.PI * Math.pow(STUD_DIAMETER_M / 2, 2);
   const DEFAULT_DIR_ROWS = 3;
 
-  let state = {};
+  let state = { profile: 'uae' };
 
   function safeFloat(v, def=0){ const n = parseFloat(v); return isNaN(n)||n<0 ? def : n; }
   function safeInt(v, def=0){ const n = parseInt(v, 10); return isNaN(n)||n<0 ? def : n; }
 
   const DESCRIPTIONS = {
-    area: "Profile 1 — Area-Based: studs fill the entire hazard zone area; directional strips are 1 row wide. Quick estimate, often over-counts studs.",
-    uae: "Profile 2 — UAE Site Standard: directional runs are 3 strips wide. Change-in-direction pads are square stud grids (adjustable width). Hazard areas are rectangular stud grids (adjustable width × length). Live preview diagrams below each parameter.",
+    area: "Profile 1 — Area-Based: studs fill the entire hazard zone area; directional strips are 1 row wide.",
+    uae: "Profile 2 — UAE Site Standard: directional runs are 3 strips wide. Change-in-direction pads are square stud grids. Hazard areas are rectangular stud grids. Live previews below each parameter.",
     custom: "Profile 3 — Custom / Empty: blank layout. Enter your own stud and strip quantities manually."
   };
 
-  // ============================================================
-  //  SVG DIAGRAM GENERATORS
-  // ============================================================
-
-  // 1. Directional run preview
+  // --- SVG Generators ---
   function dirRunSVG(lengthM, rows) {
-    const W = 520, H = 115, padX = 20, padY = 22;
+    const W = 500, H = 100, padX = 20;
     const usableW = W - padX * 2;
-    const rowGap = 6;
-    const stripH = Math.min(10, (H - padY * 2 - rowGap * (rows - 1)) / rows);
+    const rowGap = 5;
+    const stripH = Math.min(10, (65 - rowGap * (rows - 1)) / rows);
     const totalH = rows * stripH + (rows - 1) * rowGap;
-    const startY = (H - 20 - totalH) / 2;
+    const startY = (80 - totalH) / 2 + 5;
     const stripsPerRow = Math.max(1, Math.ceil(lengthM / STRIP_LENGTH_M));
-
     const drawN = Math.min(stripsPerRow, 36);
     const segW = usableW / drawN;
     const gap = Math.min(2, segW * 0.15);
-
     let strips = '';
     for (let r = 0; r < rows; r++) {
       const y = startY + r * (stripH + rowGap);
@@ -185,124 +161,94 @@
         strips += `<rect x="${x + gap/2}" y="${y}" width="${segW - gap}" height="${stripH}" rx="${stripH/2}" fill="#c9d3da" stroke="#8fa3b0" stroke-width="0.6"/>`;
       }
     }
-
     const bandH = totalH + 8;
     const bandY = startY - 4;
-
-    return `
-      <svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
-        <rect x="${padX - 6}" y="${bandY}" width="${usableW + 12}" height="${bandH}" fill="#c8a84b" opacity="0.28" rx="4"/>
-        ${strips}
-        <line x1="${padX}" y1="${H - 18}" x2="${W - padX}" y2="${H - 18}" stroke="#8fa3b0" stroke-width="1"/>
-        <text x="${W/2}" y="${H - 4}" text-anchor="middle" font-size="10" fill="#3b6f85" font-family="system-ui">${lengthM.toFixed(1)} m · ${rows} row${rows>1?'s':''} · ${stripsPerRow} strip${stripsPerRow>1?'s':''}/row</text>
-        ${stripsPerRow > drawN ? `<text x="${W - padX}" y="13" text-anchor="end" font-size="9" fill="#8a5a4d" font-family="system-ui">…${stripsPerRow} pcs total (shown ${drawN})</text>` : ''}
-      </svg>
-    `;
+    return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+      <rect x="${padX - 6}" y="${bandY}" width="${usableW + 12}" height="${bandH}" fill="#c8a84b" opacity="0.28" rx="4"/>
+      ${strips}
+      <line x1="${padX}" y1="${H - 18}" x2="${W - padX}" y2="${H - 18}" stroke="#8fa3b0" stroke-width="1"/>
+      <text x="${W/2}" y="${H - 4}" text-anchor="middle" font-size="10" fill="#3b6f85">${lengthM.toFixed(1)} m · ${rows} row${rows>1?'s':''} · ${stripsPerRow} strip${stripsPerRow>1?'s':''}/row</text>
+      ${stripsPerRow > drawN ? `<text x="${W - padX}" y="12" text-anchor="end" font-size="9" fill="#8a5a4d">…${stripsPerRow} pcs total (shown ${drawN})</text>` : ''}
+    </svg>`;
   }
 
-  // 2. Square grid stud preview (Direction Change)
   function squareGridSVG(widthStuds, count) {
-    const W = 520, H = 165;
+    const W = 500, H = 150;
     const n = Math.min(Math.max(1, widthStuds), 16);
-    const pad = 24;
-    const cell = Math.min((W - pad*2) / n, (H - 34 - pad) / n);
+    const cell = Math.min((W - 48) / n, 95 / n);
     const gridW = cell * n, gridH = cell * n;
     const ox = (W - gridW) / 2, oy = 14;
     const r = Math.max(2, cell * 0.28);
-
     let dots = '';
     for (let y = 0; y < n; y++) {
       for (let x = 0; x < n; x++) {
-        const cx = ox + x * cell + cell/2;
-        const cy = oy + y * cell + cell/2;
-        dots += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#d9e2e8" stroke="#8fa3b0" stroke-width="0.5"/>`;
+        dots += `<circle cx="${ox + x*cell + cell/2}" cy="${oy + y*cell + cell/2}" r="${r}" fill="#d9e2e8" stroke="#8fa3b0" stroke-width="0.5"/>`;
       }
     }
     const midX = ox + gridW / 2;
     const bandW = Math.max(4, cell * 0.55);
-    const totalStuds = widthStuds * widthStuds * count;
-
-    return `
-      <svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
-        <rect x="${ox}" y="${oy}" width="${gridW}" height="${gridH}" fill="#f9fdff" stroke="#cde2ef" stroke-width="1" rx="4"/>
-        <rect x="${midX - bandW/2}" y="${oy}" width="${bandW}" height="${gridH}" fill="#c8a84b" opacity="0.35"/>
-        ${dots}
-        <text x="${W/2}" y="${H - 4}" text-anchor="middle" font-size="10" fill="#3b6f85" font-family="system-ui">square grid · ${widthStuds} × ${widthStuds} = ${widthStuds*widthStuds} studs/pad · ${count} pad${count!==1?'s':''} → ${totalStuds} studs</text>
-      </svg>
-    `;
+    const total = widthStuds * widthStuds * count;
+    return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+      <rect x="${ox}" y="${oy}" width="${gridW}" height="${gridH}" fill="#f9fdff" stroke="#cde2ef" stroke-width="1" rx="4"/>
+      <rect x="${midX - bandW/2}" y="${oy}" width="${bandW}" height="${gridH}" fill="#c8a84b" opacity="0.35"/>
+      ${dots}
+      <text x="${W/2}" y="${H - 4}" text-anchor="middle" font-size="10" fill="#3b6f85">square grid · ${widthStuds} × ${widthStuds} = ${widthStuds*widthStuds} studs/pad · ${count} pad${count!==1?'s':''} → ${total} studs</text>
+    </svg>`;
   }
 
-  // 3. Rectangular grid stud preview (Hazard / Warning)
   function rectGridSVG(widthStuds, lengthStuds, count) {
-    const W = 520, H = 165;
-    const maxW = 16, maxL = 16;
-    const wDraw = Math.min(Math.max(1, widthStuds), maxW);
-    const lDraw = Math.min(Math.max(1, lengthStuds), maxL);
-    const pad = 24;
-    const availW = W - pad*2, availH = H - 36;
-    const cell = Math.min(availW / lDraw, availH / wDraw);
+    const W = 500, H = 150;
+    const wDraw = Math.min(Math.max(1, widthStuds), 16);
+    const lDraw = Math.min(Math.max(1, lengthStuds), 16);
+    const cell = Math.min((W - 48) / lDraw, 95 / wDraw);
     const gridW = cell * lDraw, gridH = cell * wDraw;
     const ox = (W - gridW) / 2, oy = 14;
     const r = Math.max(2, cell * 0.28);
-
     let dots = '';
     for (let row = 0; row < wDraw; row++) {
       for (let col = 0; col < lDraw; col++) {
-        const cx = ox + col * cell + cell/2;
-        const cy = oy + row * cell + cell/2;
-        dots += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#d9e2e8" stroke="#8fa3b0" stroke-width="0.5"/>`;
+        dots += `<circle cx="${ox + col*cell + cell/2}" cy="${oy + row*cell + cell/2}" r="${r}" fill="#d9e2e8" stroke="#8fa3b0" stroke-width="0.5"/>`;
       }
     }
     const midY = oy + gridH / 2;
     const bandH = Math.max(4, cell * 0.55);
-    const totalStuds = widthStuds * lengthStuds * count;
-    const clipped = (widthStuds > maxW || lengthStuds > maxL);
-
-    return `
-      <svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
-        <rect x="${ox}" y="${oy}" width="${gridW}" height="${gridH}" fill="#f9fdff" stroke="#cde2ef" stroke-width="1" rx="4"/>
-        <rect x="${ox}" y="${midY - bandH/2}" width="${gridW}" height="${bandH}" fill="#c8a84b" opacity="0.35"/>
-        ${dots}
-        <text x="${W/2}" y="${H - 4}" text-anchor="middle" font-size="10" fill="#3b6f85" font-family="system-ui">${widthStuds} × ${lengthStuds} = ${widthStuds*lengthStuds} studs/area · ${count} area${count!==1?'s':''} → ${totalStuds} studs${clipped?' (shown clipped)':''}</text>
-      </svg>
-    `;
+    const total = widthStuds * lengthStuds * count;
+    return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+      <rect x="${ox}" y="${oy}" width="${gridW}" height="${gridH}" fill="#f9fdff" stroke="#cde2ef" stroke-width="1" rx="4"/>
+      <rect x="${ox}" y="${midY - bandH/2}" width="${gridW}" height="${bandH}" fill="#c8a84b" opacity="0.35"/>
+      ${dots}
+      <text x="${W/2}" y="${H - 4}" text-anchor="middle" font-size="10" fill="#3b6f85">${widthStuds} × ${lengthStuds} = ${widthStuds*lengthStuds} studs/area · ${count} area${count!==1?'s':''} → ${total} studs</text>
+    </svg>`;
   }
 
-  // 4. Area-zone preview (Profile 1)
   function areaZoneSVG(lenM, widM) {
-    const W = 520, H = 145;
-    const pad = 26;
+    const W = 500, H = 130;
     const area = lenM * widM;
     const totalStuds = Math.ceil(area / STUD_AREA_M2);
-    const maxW = W - pad*2, maxH = H - 36;
     const ratio = lenM / Math.max(widM, 0.01);
-    let rw, rh;
-    if (ratio >= 1) { rw = maxW; rh = Math.min(maxH, maxW / ratio); }
-    else { rh = maxH; rw = Math.min(maxW, maxH * ratio); }
+    const maxW = W - 60, maxH = 85;
+    let rw = ratio >= 1 ? maxW : Math.min(maxW, maxH * ratio);
+    let rh = ratio >= 1 ? Math.min(maxH, maxW / ratio) : maxH;
     rw = Math.max(rw, 24); rh = Math.max(rh, 24);
     const ox = (W - rw)/2, oy = 14;
-
-    const cols = Math.min(20, Math.max(3, Math.round(Math.sqrt(Math.max(1, totalStuds) * (ratio || 1)))));
-    const rows = Math.min(20, Math.max(3, Math.round(Math.sqrt(Math.max(1, totalStuds) / (ratio || 1)))));
-    const cellW = rw / cols, cellH = rh / rows;
+    const cols = Math.min(16, Math.max(3, Math.round(Math.sqrt(Math.max(1, totalStuds) * ratio))));
+    const rows = Math.min(16, Math.max(3, Math.round(Math.sqrt(Math.max(1, totalStuds) / ratio))));
+    const cw = rw / cols, ch = rh / rows;
     let dots = '';
     for (let y=0;y<rows;y++) for (let x=0;x<cols;x++) {
-      dots += `<circle cx="${ox + x*cellW + cellW/2}" cy="${oy + y*cellH + cellH/2}" r="${Math.min(2.2, cellW*0.28)}" fill="#d9e2e8" stroke="#8fa3b0" stroke-width="0.4"/>`;
+      dots += `<circle cx="${ox + x*cw + cw/2}" cy="${oy + y*ch + ch/2}" r="${Math.min(2, cw*0.28)}" fill="#d9e2e8" stroke="#8fa3b0" stroke-width="0.4"/>`;
     }
-
-    return `
-      <svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
-        <rect x="${ox}" y="${oy}" width="${rw}" height="${rh}" fill="#fff7f5" stroke="#f5d6ce" stroke-width="1.2" rx="4"/>
-        ${dots}
-        <text x="${W/2}" y="${H - 4}" text-anchor="middle" font-size="10" fill="#8a5a4d" font-family="system-ui">${lenM.toFixed(1)} m × ${widM.toFixed(1)} m = ${area.toFixed(2)} m² → ${totalStuds} studs</text>
-      </svg>
-    `;
+    return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+      <rect x="${ox}" y="${oy}" width="${rw}" height="${rh}" fill="#fff7f5" stroke="#f5d6ce" stroke-width="1.2" rx="4"/>
+      ${dots}
+      <text x="${W/2}" y="${H - 4}" text-anchor="middle" font-size="10" fill="#8a5a4d">${lenM.toFixed(1)} m × ${widM.toFixed(1)} m = ${area.toFixed(2)} m² → ${totalStuds} studs</text>
+    </svg>`;
   }
 
-  // ---- Build UI ----
+  // --- Build UI ---
   function buildUI(profile){
     dynamicInputs.innerHTML = '';
-    state = { profile };
+    state.profile = profile;
 
     if (profile === 'area') {
       dynamicInputs.innerHTML = `
@@ -314,10 +260,7 @@
               <div class="input-wrapper"><input type="number" id="areaDirLen" value="10" step="0.1" min="0"><span class="unit">m</span></div>
             </div><div></div>
           </div>
-          <div class="preview-box">
-            <div id="prevAreaDir"></div>
-            <div class="preview-caption">1 row wide · strip length <b>280 mm</b></div>
-          </div>
+          <div class="preview-box"><div id="prevAreaDir"></div><div class="preview-caption">1 row wide · strip length <b>280 mm</b></div></div>
         </div>
         <div class="section-title">⚠️ Hazard / stop zone (full area filled)</div>
         <div class="row-group">
@@ -331,17 +274,10 @@
               <div class="input-wrapper"><input type="number" id="areaHazWid" value="2.0" step="0.1" min="0"><span class="unit">m</span></div>
             </div><div></div>
           </div>
-          <div class="preview-box">
-            <div id="prevAreaHaz"></div>
-            <div class="preview-caption">studs fill entire area · <b>Ø 35 mm</b></div>
-          </div>
-        </div>
-      `;
-      document.querySelectorAll('#dynamicInputs input').forEach(i => i.addEventListener('input', calculate));
+          <div class="preview-box"><div id="prevAreaHaz"></div><div class="preview-caption">studs fill entire area · <b>Ø 35 mm</b></div></div>
+        </div>`;
       brassRow.style.display = 'none';
-    }
-
-    else if (profile === 'uae') {
+    } else if (profile === 'uae') {
       dynamicInputs.innerHTML = `
         <div class="section-title">🧭 Directional strip runs (3 strips wide)</div>
         <div class="row-group">
@@ -355,10 +291,7 @@
               <div class="input-wrapper"><input type="number" id="uaeDirRows" value="3" step="1" min="1"><span class="unit">rows</span></div>
             </div><div></div>
           </div>
-          <div class="preview-box">
-            <div id="prevDirRun"></div>
-            <div class="preview-caption">parallel strips along brass guide band · <b>280 mm</b> each</div>
-          </div>
+          <div class="preview-box"><div id="prevDirRun"></div><div class="preview-caption">parallel strips along brass guide band · <b>280 mm</b> each</div></div>
         </div>
 
         <div class="section-title">↩️ Change in direction pads (square stud grid)</div>
@@ -373,10 +306,7 @@
               <div class="input-wrapper"><input type="number" id="uaeDirChangeWidth" value="10" step="1" min="1"><span class="unit">studs</span></div>
             </div><div></div>
           </div>
-          <div class="preview-box">
-            <div id="prevDirChange"></div>
-            <div class="preview-caption">square grid · brass band through center</div>
-          </div>
+          <div class="preview-box"><div id="prevDirChange"></div><div class="preview-caption">square grid · brass band through center</div></div>
         </div>
 
         <div class="section-title">⚠️ Hazard / warning areas (rectangular stud grid)</div>
@@ -389,8 +319,7 @@
             <div class="input-group">
               <label>Width (studs)</label>
               <div class="input-wrapper"><input type="number" id="uaeHazardWidth" value="10" step="1" min="1"><span class="unit">studs</span></div>
-            </div>
-            <div></div>
+            </div><div></div>
           </div>
           <div class="input-row single">
             <div class="input-group">
@@ -398,17 +327,10 @@
               <div class="input-wrapper"><input type="number" id="uaeHazardLength" value="10" step="1" min="1"><span class="unit">studs</span></div>
             </div><div></div>
           </div>
-          <div class="preview-box">
-            <div id="prevHazard"></div>
-            <div class="preview-caption">rectangular grid · brass band across center</div>
-          </div>
-        </div>
-      `;
-      document.querySelectorAll('#dynamicInputs input').forEach(i => i.addEventListener('input', calculate));
+          <div class="preview-box"><div id="prevHazard"></div><div class="preview-caption">rectangular grid · brass band across center</div></div>
+        </div>`;
       brassRow.style.display = 'flex';
-    }
-
-    else {
+    } else {
       dynamicInputs.innerHTML = `
         <div class="empty-msg">✏️ Custom / Empty layout — enter your own piece counts below.</div>
         <div class="section-title">🧭 Directional strips (manual)</div>
@@ -428,17 +350,16 @@
               <div class="input-wrapper"><input type="number" id="customStuds" value="0" step="1" min="0"><span class="unit">pcs</span></div>
             </div><div></div>
           </div>
-        </div>
-      `;
-      document.querySelectorAll('#dynamicInputs input').forEach(i => i.addEventListener('input', calculate));
+        </div>`;
       brassRow.style.display = 'none';
     }
 
     profileDesc.textContent = DESCRIPTIONS[profile];
+    document.querySelectorAll('#dynamicInputs input').forEach(i => i.addEventListener('input', calculate));
     calculate();
   }
 
-  // ---- Calculate + update previews ----
+  // --- Calculate ---
   function calculate(){
     const profile = state.profile;
     let baseStrips = 0, baseStuds = 0, brassLength = 0;
@@ -448,46 +369,89 @@
       const L = safeFloat(document.getElementById('areaDirLen')?.value, 0);
       const hL = safeFloat(document.getElementById('areaHazLen')?.value, 0);
       const hW = safeFloat(document.getElementById('areaHazWid')?.value, 0);
-
       baseStrips = Math.ceil(L / STRIP_LENGTH_M);
       baseStuds = Math.ceil((hL * hW) / STUD_AREA_M2);
-
       stripSub = `base: ${baseStrips} · length ${L.toFixed(2)} m`;
       studSub = `base: ${baseStuds} · area ${(hL*hW).toFixed(2)} m²`;
-
-      const prevDir = document.getElementById('prevAreaDir');
-      const prevHaz = document.getElementById('prevAreaHaz');
-      if (prevDir) prevDir.innerHTML = dirRunSVG(L, 1);
-      if (prevHaz) prevHaz.innerHTML = areaZoneSVG(hL, hW);
-    }
-
-    else if (profile === 'uae') {
+      const p1 = document.getElementById('prevAreaDir');
+      const p2 = document.getElementById('prevAreaHaz');
+      if (p1) p1.innerHTML = dirRunSVG(L, 1);
+      if (p2) p2.innerHTML = areaZoneSVG(hL, hW);
+    } else if (profile === 'uae') {
       const L = safeFloat(document.getElementById('uaeDirLen')?.value, 0);
       const rows = Math.max(1, safeInt(document.getElementById('uaeDirRows')?.value, DEFAULT_DIR_ROWS));
-      const dirChangeCount = safeInt(document.getElementById('uaeDirChangeCount')?.value, 0);
-      const dirChangeWidth = Math.max(1, safeInt(document.getElementById('uaeDirChangeWidth')?.value, 10));
-      const dirChangeStuds = dirChangeCount * dirChangeWidth * dirChangeWidth;
-
-      const hazardCount = safeInt(document.getElementById('uaeHazardCount')?.value, 0);
-      const hazardWidth = Math.max(1, safeInt(document.getElementById('uaeHazardWidth')?.value, 10));
-      const hazardLength = Math.max(1, safeInt(document.getElementById('uaeHazardLength')?.value, 10));
-      const hazardStuds = hazardCount * hazardWidth * hazardLength;
+      const dcCount = safeInt(document.getElementById('uaeDirChangeCount')?.value, 0);
+      const dcWidth = Math.max(1, safeInt(document.getElementById('uaeDirChangeWidth')?.value, 10));
+      const hCount = safeInt(document.getElementById('uaeHazardCount')?.value, 0);
+      const hWidth = Math.max(1, safeInt(document.getElementById('uaeHazardWidth')?.value, 10));
+      const hLength = Math.max(1, safeInt(document.getElementById('uaeHazardLength')?.value, 10));
 
       const stripsPerRow = Math.ceil(L / STRIP_LENGTH_M);
       baseStrips = stripsPerRow * rows;
-      baseStuds = dirChangeStuds + hazardStuds;
-      brassLength = L + ((dirChangeCount + hazardCount) * 1.0);
+      baseStuds = (dcCount * dcWidth * dcWidth) + (hCount * hWidth * hLength);
+      brassLength = L + ((dcCount + hCount) * 1.0);
 
       stripSub = `base: ${baseStrips} · ${rows} row(s) × ${stripsPerRow} pcs`;
-      studSub = `base: ${baseStuds} · dir.change ${dirChangeCount}×(${dirChangeWidth}×${dirChangeWidth}) + hazard ${hazardCount}×(${hazardWidth}×${hazardLength})`;
+      studSub = `base: ${baseStuds} · dir.change ${dcCount}×(${dcWidth}×${dcWidth}) + hazard ${hCount}×(${hWidth}×${hLength})`;
 
-      const prevDir = document.getElementById('prevDirRun');
-      const prevDC = document.getElementById('prevDirChange');
-      const prevHaz = document.getElementById('prevHazard');
-      if (prevDir) prevDir.innerHTML = dirRunSVG(L, rows);
-      if (prevDC) prevDC.innerHTML = squareGridSVG(dirChangeWidth, dirChangeCount);
-      if (prevHaz) prevHaz.innerHTML = rectGridSVG(hazardWidth, hazardLength, hazardCount);
+      const p1 = document.getElementById('prevDirRun');
+      const p2 = document.getElementById('prevDirChange');
+      const p3 = document.getElementById('prevHazard');
+      if (p1) p1.innerHTML = dirRunSVG(L, rows);
+      if (p2) p2.innerHTML = squareGridSVG(dcWidth, dcCount);
+      if (p3) p3.innerHTML = rectGridSVG(hWidth, hLength, hCount);
+    } else {
+      baseStrips = safeInt(document.getElementById('customStrips')?.value, 0);
+      baseStuds = safeInt(document.getElementById('customStuds')?.value, 0);
+      stripSub = `base: ${baseStrips} (manual)`;
+      studSub = `base: ${baseStuds} (manual)`;
     }
 
-    else {
-      baseStrips = safeInt(document.getElementById
+    let wast = safeFloat(wastageInput.value, 10);
+    wast = Math.min(Math.max(wast, 0), 50);
+    const factor = 1 + wast / 100;
+
+    dirResultEl.innerHTML = `${Math.ceil(baseStrips * factor)} <small>pcs</small>`;
+    hazardResultEl.innerHTML = `${Math.ceil(baseStuds * factor)} <small>pcs</small>`;
+    dirBaseEl.textContent = stripSub;
+    hazardBaseEl.textContent = studSub;
+
+    if (profile === 'uae') {
+      brassRow.style.display = 'flex';
+      brassResultEl.textContent = `${brassLength.toFixed(2)} m`;
+    } else {
+      brassRow.style.display = 'none';
+    }
+  }
+
+  function resetCurrent(){
+    const p = profileSelect.value;
+    if (p === 'area') {
+      document.getElementById('areaDirLen').value = '10';
+      document.getElementById('areaHazLen').value = '1.2';
+      document.getElementById('areaHazWid').value = '2.0';
+    } else if (p === 'uae') {
+      document.getElementById('uaeDirLen').value = '10';
+      document.getElementById('uaeDirRows').value = '3';
+      document.getElementById('uaeDirChangeCount').value = '2';
+      document.getElementById('uaeDirChangeWidth').value = '10';
+      document.getElementById('uaeHazardCount').value = '4';
+      document.getElementById('uaeHazardWidth').value = '10';
+      document.getElementById('uaeHazardLength').value = '10';
+    } else {
+      document.getElementById('customStrips').value = '0';
+      document.getElementById('customStuds').value = '0';
+    }
+    wastageInput.value = '10';
+    calculate();
+  }
+
+  profileSelect.addEventListener('change', () => buildUI(profileSelect.value));
+  wastageInput.addEventListener('input', calculate);
+  resetBtn.addEventListener('click', resetCurrent);
+
+  buildUI(profileSelect.value);
+})();
+</script>
+</body>
+</html>
